@@ -96,8 +96,11 @@ const navItems = [
     & a {
       text-decoration: none;
 
-      &:hover {
-        text-decoration: underline;
+      /* Touch browsers apply :hover on tap */
+      @media (hover: hover) {
+        &:hover {
+          text-decoration: underline;
+        }
       }
 
       &[aria-current="page"] {
