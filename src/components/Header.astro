@@ -101,9 +101,19 @@ const navItems = [
       }
 
       &[aria-current="page"] {
-        text-decoration: underline;
-        text-decoration-color: currentColor;
-        text-decoration-thickness: 2px;
+        position: relative;
+        display: inline-block;
+        text-decoration: none;
+
+        /* Separate box, so the underline can move between pages */
+        &::after {
+          content: "";
+          position: absolute;
+          inset-inline: 0;
+          inset-block-end: 0;
+          border-block-end: 2px solid currentColor;
+          view-transition-name: nav-underline;
+        }
       }
     }
   }

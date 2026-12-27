@@ -15,3 +15,12 @@
 .page-title[style*="view-transition-name"] {
   width: fit-content;
 }
+
+/*
+  Underline of the current nav link, see Header.astro.
+  Only stretch it horizontally, so it keeps its thickness while moving.
+*/
+::view-transition-old(nav-underline),
+::view-transition-new(nav-underline) {
+  height: 100%;
+}
