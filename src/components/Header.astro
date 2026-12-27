@@ -103,14 +103,22 @@ const navItems = [
       &[aria-current="page"] {
         position: relative;
         display: inline-block;
+        isolation: isolate;
         text-decoration: none;
+        /* Cut gaps around descenders, like text-decoration-skip-ink */
+        text-shadow:
+          -2px 0 var(--color-background),
+          -1px 0 var(--color-background),
+          1px 0 var(--color-background),
+          2px 0 var(--color-background);
 
         /* Separate box, so the underline can move between pages */
         &::after {
           content: "";
           position: absolute;
           inset-inline: 0;
-          inset-block-end: 0;
+          inset-block-end: 0.27em;
+          z-index: -1;
           border-block-end: 2px solid currentColor;
           view-transition-name: nav-underline;
         }

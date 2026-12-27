@@ -19,6 +19,17 @@ const siteTitle = "Florian Geierstanger";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" initial-scale="1.0" />
     <title>{title !== siteTitle ? `${title} — ` : ""} {siteTitle}</title>
+    {
+      /* Inline, because browsers may skip the transition if this rule is still
+      loading in an external stylesheet when the new page is revealed. */
+    }
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <link rel="me" href="https://mastodon.social/@kinoauge" />
     <link
       rel="preload"
