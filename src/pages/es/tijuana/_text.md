@@ -13,4 +13,4 @@ En el documental no presentamos una separación rígida entre la realidad del mu
 
 ##### 
 
-[atrás](/es/tijuana)
+[atrás](/es/tijuana/)

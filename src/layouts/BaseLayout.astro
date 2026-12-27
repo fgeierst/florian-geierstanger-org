@@ -2,22 +2,29 @@
 import "../styles/style.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import { excerpt } from "../lib/html";
 let {
   title,
   hasTitleElement = false,
   date,
   lang = "de",
   description,
+  metaDescription,
 } = Astro.props.frontmatter || Astro.props;
 const siteTitle = "Florian Geierstanger";
+const content = await Astro.slots.render("default");
+const metaContent = metaDescription || description || excerpt(content);
 ---
 
 <!doctype html>
 <html lang={lang}>
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width" initial-scale="1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title !== siteTitle ? `${title} — ` : ""} {siteTitle}</title>
+    {metaContent && <meta name="description" content={metaContent} />}
+    {/* No favicon: keeps browsers from requesting /favicon.ico (404) */}
+    <link rel="icon" href="data:," />
     <link rel="me" href="https://mastodon.social/@kinoauge" />
     <link
       rel="preload"
@@ -47,7 +54,7 @@ const siteTitle = "Florian Geierstanger";
         {!hasTitleElement && <h1 class="page-title">{title}</h1>}
 
         {description && <p class="description">{description}</p>}
-        <slot />
+        <Fragment set:html={content} />
       </main>
 
       <footer>

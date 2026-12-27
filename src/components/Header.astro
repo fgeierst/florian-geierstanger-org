@@ -1,5 +1,6 @@
 ---
 import { useTranslations } from "../i18n/utils";
+import { withTrailingSlash } from "../lib/html";
 
 const t = useTranslations(Astro.props.lang);
 
@@ -9,23 +10,23 @@ const navItems = [
     title: "Florian Geierstanger",
   },
   {
-    id: "/filme",
+    id: "/filme/",
     title: t("nav.films"),
   },
   {
-    id: "/filmvermittlung",
+    id: "/filmvermittlung/",
     title: t("nav.education"),
   },
   {
-    id: "/filmprogramme",
+    id: "/filmprogramme/",
     title: t("nav.programs"),
   },
   {
-    id: "/blog",
+    id: "/blog/",
     title: "Blog",
   },
   {
-    id: "/kontakt",
+    id: "/kontakt/",
     title: t("nav.contact"),
   },
 ];
@@ -40,8 +41,7 @@ const navItems = [
           <a
             href={`${item.id}`}
             aria-current={
-              Astro.url.pathname === item.id ||
-              Astro.url.pathname === `${item.id}/`
+              withTrailingSlash(Astro.url.pathname) === item.id
                 ? "page"
                 : undefined
             }

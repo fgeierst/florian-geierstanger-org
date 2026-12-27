@@ -2,6 +2,7 @@
 title: 'Datenschutzerklärung'
 layout: '../layouts/BaseLayout.astro'
 lang: 'de'
+metaDescription: "Datenschutzerklärung für die Website von Florian Geierstanger."
 ---
 
 <p>Die verantwortliche Stelle für die Datenverarbeitung auf dieser Website ist:</p>

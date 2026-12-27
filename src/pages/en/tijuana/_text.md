@@ -11,4 +11,4 @@ In this documentary we don't highlight the stark differences of the border fence
 
 ##### 
 
-[back](/en/tijuana)
+[back](/en/tijuana/)

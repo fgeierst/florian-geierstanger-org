@@ -8,7 +8,7 @@ lang: 'en'
 While the twelfe column [Bootstrap grid](https://getbootstrap.com/docs/5.0/layout/grid/) has become the de facto standard for website layouts, modern CSS and especially [CSS grid](https://web.dev/learn/css/grid/) provides the oportunity to re-think this concept. Here is a fresh take on how a responsive, mobile first layout grid can be built.
 
 <div class="video">
-  <video src="/assets/images/layout-grid-responsive.mp4" poster="/assets/images/layout-grid-responsive-poster.jpg" width="1920" height="270" loop controls muted aria-label="Screen recording: the layout grid at different screen widths" aria-describedby="grid-description"></video>
+  <video src="/assets/images/layout-grid-responsive.mp4" poster="/assets/images/layout-grid-responsive-poster.webp" width="1920" height="270" loop controls muted aria-label="Screen recording: the layout grid at different screen widths" aria-describedby="grid-description"></video>
 </div>
 
 <p id="grid-description">The silent recording shows the grid being resized from narrow to wide and back. On a narrow screen, container, wide content and text content are equally wide. As the screen grows, they fan out step by step: text content stays the narrowest, then wide content, then container, while the full-width track always spans the whole screen.</p>

@@ -23,8 +23,8 @@ jobs:
           node-version-file: package.json
           cache: true
 
-      - name: Test book integration
-        run: node --test tests/bookhive.test.ts
+      - name: Run unit tests
+        run: node --test tests/*.test.ts
 
       - name: Build site
         run: vp run build

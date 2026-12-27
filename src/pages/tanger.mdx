@@ -2,6 +2,7 @@
 title: "Tanger"
 layout: "../layouts/BaseLayout.astro"
 lang: "de"
+metaDescription: "Filmprojekt über Tanger von Diana Grothues und Florian Geierstanger."
 ---
 
 import Credits from "../components/Credits.astro";
@@ -11,6 +12,7 @@ import hero from "../assets/projekte/tanger_still.jpg";
 <figure class="layout-grid">
   <Image
     src={hero}
+    priority
     widths={[400, 800, 1200]}
     sizes={`(min-width: 1300px) 960px, calc(100vw - 2rem)`}
     alt="Eine Person in dunkler Kleidung geht eine nasse, schattige Straße in Tanger entlang, zwischen Autos und mehrstöckigen Häusern."

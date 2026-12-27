@@ -8,6 +8,8 @@ import img_1999 from "../assets/blog/1999-website.jpg";
 export const frontmatter = {
   title: "Archive",
   lang: "en",
+  metaDescription:
+    "Screenshots of Florian Geierstanger’s personal websites from 1997 to 1999.",
 };
 
 const items = [
@@ -50,9 +52,13 @@ const items = [
 ];
 ---
 
-<BaseLayout title={frontmatter.title} lang={frontmatter.lang}>
+<BaseLayout
+  title={frontmatter.title}
+  lang={frontmatter.lang}
+  metaDescription={frontmatter.metaDescription}
+>
   <div class="grid">
-    {items.map((item) => <ArchiveItem item={item} />)}
+    {items.map((item, index) => <ArchiveItem item={item} priority={index === 0} />)}
   </div>
 </BaseLayout>
 

@@ -5,6 +5,8 @@ import { formatFinishedDate, getFinishedBooks } from "../lib/bookhive";
 export const frontmatter = {
   title: "Bücher",
   lang: "de",
+  metaDescription:
+    "Bücher, die Florian Geierstanger gelesen hat, nach Jahren sortiert.",
 };
 
 const books = await getFinishedBooks();
@@ -21,7 +23,11 @@ for (const book of books) {
 }
 ---
 
-<BaseLayout title={frontmatter.title} lang={frontmatter.lang}>
+<BaseLayout
+  title={frontmatter.title}
+  lang={frontmatter.lang}
+  metaDescription={frontmatter.metaDescription}
+>
   {
     Array.from(booksByYear, ([year, yearBooks]) => (
       <>

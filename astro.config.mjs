@@ -11,6 +11,7 @@ export default defineConfig({
   site: "https://florian.geierstanger.org",
   integrations: [mdx()],
   build: {
-    inlineStylesheets: "never",
+    // The CSS is tiny (~1.5 kB compressed): inlining avoids render-blocking requests.
+    inlineStylesheets: "always",
   },
 });

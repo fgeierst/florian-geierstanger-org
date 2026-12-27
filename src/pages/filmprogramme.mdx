@@ -2,6 +2,7 @@
 title: "Filmprogramme"
 layout: "../layouts/BaseLayout.astro"
 lang: "de"
+metaDescription: "Filmprogramme und Festivals, an denen Florian Geierstanger mitgewirkt hat, darunter UNDERDOX, DOK.fest München und Kino-Auge."
 ---
 
 import { Image } from "astro:assets";
@@ -10,6 +11,7 @@ import hero from "../assets/projekte/2014dokka_filmgespraech.jpg";
 <figure class="layout-grid">
   <Image
     src={hero}
+    priority
     widths={[400, 800, 1200]}
     sizes={`(min-width: 1300px) 960px, calc(100vw - 2rem)`}
     alt="Filmgespräch mit Mischa Hedinger, DokKa 2014"
@@ -19,7 +21,7 @@ import hero from "../assets/projekte/2014dokka_filmgespraech.jpg";
 
 - 2025 [VIDEODOX - 6. Biennale für Videokunst](https://bbk-muc-obb.de/event/videodox-2025-6-biennale-fuer-videokunst-aus-bayern/), Galerie der Künstler\*innen, München
 - 2016-2022 [dok im Lihotzky](https://www.wagnis.org/projekte/realisierte-projekte/wagnisart.html), wagnisART, München
-- 2014-2016 [Kino-Auge](/kinoauge), Dokumentarfilmreihe, Glockenbachwerkstatt München
+- 2014-2016 [Kino-Auge](/kinoauge/), Dokumentarfilmreihe, Glockenbachwerkstatt München
 - 2014 [DokKa Dokumentarfestival Karlsruhe](http://www.dokka.de)
 - 2013-2019 [DOK.fest München](http://www.dokfest-muenchen.de/) Kinder- und Jugendsektion "DOK.education"
 - 2010-2015 [UNDERDOX – Filmfestival für Dokument und Experiment](http://www.underdox-festival.de/)

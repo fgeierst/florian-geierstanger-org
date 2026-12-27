@@ -1,11 +1,18 @@
 ---
 import { Image } from "astro:assets";
-const { item } = Astro.props;
+const { item, priority = false } = Astro.props;
 ---
 
 <div class="card">
   <div class="grid">
-    <Image class="screenshot" src={item.img} alt={`Screenshot of ${item.title}, ${item.date}`} />
+    <Image
+      class="screenshot"
+      src={item.img}
+      widths={[400, 800, 1200]}
+      sizes="(width > 720px) 312px, calc(100vw - 2rem)"
+      priority={priority}
+      alt={`Screenshot of ${item.title}, ${item.date}`}
+    />
     <a href={item.link}>{item.date}</a>
   </div>
 </div>

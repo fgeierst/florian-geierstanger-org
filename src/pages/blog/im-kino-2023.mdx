@@ -3,6 +3,7 @@ title: "Im Kino 2023"
 publishDate: "2023-12-29"
 layout: "../../layouts/PostLayout.astro"
 lang: "de"
+metaDescription: "Filme, die Florian Geierstanger 2023 im Kino gesehen hat."
 ---
 
 import { Image } from "astro:assets";
@@ -11,6 +12,7 @@ import heroImage from "../../assets/blog/monopol-blade-runner.jpeg";
 <figure class="layout-grid">
   <Image
     src={heroImage}
+    priority
     widths={[400, 800, 1200]}
     sizes={`(min-width: 1300px) 960px, calc(100vw - 2rem)`}
     format="webp"

@@ -1,9 +1,12 @@
 ---
 import type { AstroInstance } from "astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withTrailingSlash } from "../lib/html";
 export const frontmatter = {
   title: "Sitemap",
   lang: "de",
+  metaDescription:
+    "Alle Seiten auf der Website von Florian Geierstanger im Überblick.",
 };
 
 let pages = [];
@@ -37,12 +40,16 @@ pages.sort((a, b) => {
 });
 ---
 
-<BaseLayout title={frontmatter.title} lang={frontmatter.lang}>
+<BaseLayout
+  title={frontmatter.title}
+  lang={frontmatter.lang}
+  metaDescription={frontmatter.metaDescription}
+>
   <ol>
     {
       pages.map((item) => (
         <li>
-          <a href={`${item.id}`} lang={item.lang}>{item.title}</a>
+          <a href={withTrailingSlash(item.id)} lang={item.lang}>{item.title}</a>
         </li>
       ))
     }

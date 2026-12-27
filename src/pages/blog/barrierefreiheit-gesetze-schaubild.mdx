@@ -3,6 +3,7 @@ title: "Europäische und deutsche Gesetzgebung zur digitalen Barrierefreiheit"
 publishDate: "2024-02-25"
 layout: "../../layouts/PostLayout.astro"
 lang: "de"
+metaDescription: "Schaubild: Welche europäischen und deutschen Gesetze und Normen regeln die digitale Barrierefreiheit?"
 ---
 
 import { Image } from "astro:assets";
@@ -11,11 +12,11 @@ import heroImage from "../../assets/blog/2024-barrierefreiheit-gesetze-schaubild
 <figure class="layout-grid">
   <Image
     src={heroImage}
+    priority
     widths={[800, 1000, 1500]}
     sizes={`(min-width: 1300px) 960px, calc(100vw - 2rem)`}
     format="webp"
     alt="Schaubild zur europäischen und deutschen Gesetzgebung zur digitalen Barrierefreiheit. Ein Strang betrifft öffentlichen Stellen und geht von der Web Accessibility Directive (2016) über die Norm EN 301549, und BITV 2.0 zur WCAG 2.1. Ein zweiter Strang betrifft Produkte und Dienstleistungen und geht vom European Accessiblity Act (2021) zum Barrierefreiheitsstärkungsgesetzt. Auch dieser Strang führt zur WCAG."
-    loading="eager"
   />
 </figure>
 

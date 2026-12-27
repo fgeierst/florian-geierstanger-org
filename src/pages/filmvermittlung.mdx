@@ -2,6 +2,7 @@
 title: "Filmvermittlung — Dokumentarfilm, Experimentarfilm und Videoessay"
 layout: "../layouts/BaseLayout.astro"
 lang: "de"
+metaDescription: "Workshops und Lehrerfortbildungen von Florian Geierstanger zu Dokumentarfilm, Experimentalfilm und Videoessay."
 ---
 
 import { Image } from "astro:assets";
@@ -11,6 +12,7 @@ import LogoGrid from "../components/LogoGrid.astro";
 <figure class="layout-grid">
   <Image
     src={hero}
+    priority
     widths={[400, 800, 1200]}
     sizes={`(min-width: 1300px) 960px, calc(100vw - 2rem)`}
     alt="Grundschulklassen im Kino, DOK.fest München"
@@ -28,6 +30,7 @@ import LogoGrid from "../components/LogoGrid.astro";
         alt="Akademie für Lehrerfortbildung und Personalführung, Dillingen"
         width="90"
         height="28"
+        loading="lazy"
       />
     </li>
     <li>
@@ -36,58 +39,98 @@ import LogoGrid from "../components/LogoGrid.astro";
         alt="DFF - Deutsches Filminstitut &amp; Filmmuseum, Frankfurt"
         width="90"
         height="24"
+        loading="lazy"
       />
     </li>
     <li>
       <img
         src="/assets/logos/logo_dokeducation.svg"
         alt="DOK.education, München"
+        width="138"
+        height="76"
+        loading="lazy"
       />
     </li>
     <li>
       <img
         src="/assets/logos/logo_dokfestmuenchen.svg"
         alt="Internationales Dokumentarfilmfestival München"
+        width="72"
+        height="74"
+        loading="lazy"
       />
     </li>
     <li>
       <img
         src="/assets/logos/logo_drehortschule.svg"
         alt="Drehort Schule e.V."
+        width="91"
+        height="81"
+        loading="lazy"
       />
     </li>
     <li>
       <img
         src="/assets/logos/logo_jff.svg"
         alt="JFF - Institut für Medienpädagogik, München"
+        width="97"
+        height="74"
+        loading="lazy"
       />
     </li>
     <li>
       <img
         src="/assets/logos/logo_paedagogischesinstitut.svg"
         alt="Pädagogisches Institut München"
+        width="179"
+        height="49"
+        loading="lazy"
       />
     </li>
     <li>
       <img
         src="/assets/logos/logo_schulfilmtagebayern.svg"
         alt="Filmtage Bayerischer Schulen"
+        width="96"
+        height="81"
+        loading="lazy"
       />
     </li>
     <li>
-      <img src="/assets/logos/logo_schulkinowochen.svg" alt="SchulKinoWoche" />
+      <img
+        src="/assets/logos/logo_schulkinowochen.svg"
+        alt="SchulKinoWoche"
+        width="158"
+        height="71"
+        loading="lazy"
+      />
     </li>
     <li>
-      <img src="/assets/logos/logo_visionkino.svg" alt="Vision Kino" />
+      <img
+        src="/assets/logos/logo_visionkino.svg"
+        alt="Vision Kino"
+        width="173"
+        height="61"
+        loading="lazy"
+      />
     </li>
     <li>
       <img
         src="/assets/logos/logo_sommerakademieneuburg.svg"
         alt="Sommerakademie Neuburg"
+        width="249"
+        height="33"
+        loading="lazy"
       />
     </li>
     <li>
-      <img src="/assets/logos/logo_unipassau.svg" alt="Universität Passau" />
+      <img
+        src="/assets/logos/logo_unipassau.svg"
+        alt="Universität Passau"
+        width="177"
+        height="47"
+        loading="lazy"
+      />
     </li>
   </ul>
 </LogoGrid>
@@ -106,8 +149,8 @@ import LogoGrid from "../components/LogoGrid.astro";
 
 ## 2019
 
-- 12./13.12.2019 Lehrerfortbildung zu Videoessays, im Rahmen von [Filmlehrer digital](https://alp.dillingen.de/lehrerfortbildung/qualifizierungslehrgaenge/film-theater-medien-und-kunst/), ALP Dillingen ➔ [Materialien (OER)](/videoessay)
-- 27.11.2019 Lehrerfortbildung [Videoessays – Filmkritik auf Youtube](http://service.pi-muenchen.de/onlineprogramm/kurs_blatt.php?a_programm_nr=75-DC0.09&a_ku_verw_von_ku_liste=&a_ku_jahr=2019), Pädagogisches Institut München ➔ [Materialien (OER)](/videoessay)
+- 12./13.12.2019 Lehrerfortbildung zu Videoessays, im Rahmen von [Filmlehrer digital](https://alp.dillingen.de/lehrerfortbildung/qualifizierungslehrgaenge/film-theater-medien-und-kunst/), ALP Dillingen ➔ [Materialien (OER)](/videoessay/)
+- 27.11.2019 Lehrerfortbildung [Videoessays – Filmkritik auf Youtube](http://service.pi-muenchen.de/onlineprogramm/kurs_blatt.php?a_programm_nr=75-DC0.09&a_ku_verw_von_ku_liste=&a_ku_jahr=2019), Pädagogisches Institut München ➔ [Materialien (OER)](/videoessay/)
 - 8.-19.5.2019 DOK.education Dokumentarfilmschule, DOK.fest München,
 - 27.3.2019 Kulturelle Bildung und Medienkompetenz mit interaktiver Dokumentarfilm-Analyse für weiterführende Schulen, Pädagogisches Institut München
 - 20.2.2019 Fokus Dokumentarfilm – filmanalytischer Einsatz im Unterricht, SchulKinoWoche Bayern, Augsburg
