@@ -4,8 +4,6 @@ import BlogItem from "../components/BlogItem.astro";
 export const frontmatter = {
   title: "Blog",
   lang: "en",
-  metaDescription:
-    "Blog posts by Florian Geierstanger on accessibility, frontend development, TYPO3, books and films.",
 };
 
 let allPosts = Object.values(
@@ -18,11 +16,7 @@ allPosts = allPosts.sort(
 );
 ---
 
-<BaseLayout
-  title={frontmatter.title}
-  lang={frontmatter.lang}
-  metaDescription={frontmatter.metaDescription}
->
+<BaseLayout title={frontmatter.title} lang={frontmatter.lang}>
   <ul>
     {allPosts.map((post) => <BlogItem post={post} lang={frontmatter.lang} />)}
   </ul>

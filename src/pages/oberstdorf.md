@@ -2,7 +2,6 @@
 title: "Zur Ortsgeschichte des Marktes Oberstdorf"
 layout: '../layouts/BaseLayout.astro'
 lang: 'de'
-metaDescription: "Zeitzeugen-Interviews zur Geschichte Oberstdorfs im 20. Jahrhundert."
 ---
 
 Die Zeitzeugen-Interviews zu Geschichte Oberstdorf im 20. Jahrhundert sind in Publikationen von Angelika Patel eingeflossen:

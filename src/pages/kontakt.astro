@@ -3,16 +3,10 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 export const frontmatter = {
   title: "Kontakt",
   lang: "de",
-  metaDescription:
-    "Kontakt zu Florian Geierstanger: E-Mail, Postadresse und Social-Media-Profile.",
 };
 ---
 
-<BaseLayout
-  title={frontmatter.title}
-  lang={frontmatter.lang}
-  metaDescription={frontmatter.metaDescription}
->
+<BaseLayout lang={frontmatter.lang} title={frontmatter.title}>
   <p>
     Florian Geierstanger<br />
     Fritz-Winter-Str. 16<br />
