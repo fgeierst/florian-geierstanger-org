@@ -29,9 +29,12 @@ jobs:
       - name: Build site
         run: vp run build
 
+      # The FTP server intermittently times out on connect, so try up to 3 times.
       - name: Deploy to FTP
+        id: deploy-1
+        continue-on-error: true
         uses: SamKirkland/FTP-Deploy-Action@v4.4.0
-        with:
+        with: &ftp-config
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
@@ -43,3 +46,23 @@ jobs:
             **/.git*/**
             **/node_modules/**
             .github/**
+
+      - name: Wait before second attempt
+        if: steps.deploy-1.outcome == 'failure'
+        run: sleep 60
+
+      - name: Deploy to FTP (second attempt)
+        id: deploy-2
+        if: steps.deploy-1.outcome == 'failure'
+        continue-on-error: true
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with: *ftp-config
+
+      - name: Wait before final attempt
+        if: steps.deploy-2.outcome == 'failure'
+        run: sleep 180
+
+      - name: Deploy to FTP (final attempt)
+        if: steps.deploy-2.outcome == 'failure'
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
+        with: *ftp-config
