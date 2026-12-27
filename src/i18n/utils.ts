@@ -11,3 +11,15 @@ export function useTranslations(lang: keyof typeof ui) {
     return ui[lang][key] || ui[defaultLang][key];
   };
 }
+
+export function formatDate(
+  date: string,
+  lang: string = defaultLang,
+  month: "long" | "short" = "long"
+) {
+  return new Date(date).toLocaleDateString(lang === "en" ? "en-GB" : "de-DE", {
+    year: "numeric",
+    month,
+    day: "numeric",
+  });
+}

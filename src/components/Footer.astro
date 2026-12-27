@@ -4,7 +4,7 @@ import { useTranslations } from "../i18n/utils";
 const t = useTranslations(Astro.props.lang);
 ---
 
-<nav>
+<nav aria-label={t("nav.footer")}>
   <ul>
     <li><a href="/">{t("footer.home")}</a></li>
     <li><a href="/buecher">{t("nav.books")}</a></li>

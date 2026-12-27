@@ -1,20 +1,18 @@
 ---
+import { formatDate } from "../i18n/utils";
+
 export interface Props {
   post: any;
+  lang?: string;
 }
 
-const { post } = Astro.props;
-const date = new Date(post.frontmatter.publishDate);
-const localDate = date.toLocaleDateString("de-DE", {
-  year: "numeric",
-  month: "short",
-  day: "numeric",
-});
+const { post, lang = "de" } = Astro.props;
+const localDate = formatDate(post.frontmatter.publishDate, lang, "short");
 ---
 
 <li class="post-preview">
   <a href={post.url}>
-    {post.frontmatter.title}
+    <span lang={post.frontmatter.lang}>{post.frontmatter.title}</span>
     <span> ({localDate})</span>
   </a>
 </li>

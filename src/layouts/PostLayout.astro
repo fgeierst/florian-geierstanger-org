@@ -1,12 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate } from "../i18n/utils";
 const { content } = Astro.props;
-const date = new Date(content.publishDate);
-const localDate = date.toLocaleDateString("de-DE", {
-  year: "numeric",
-  month: "long",
-  day: "numeric",
-});
+const localDate = formatDate(content.publishDate, content.lang);
 ---
 
 <BaseLayout

@@ -9,6 +9,8 @@ export const ui = {
   en: {
     "footer.home": "Homepage",
     "header.skip": "Skip to content",
+    "nav.main": "Main",
+    "nav.footer": "Footer",
     "nav.films": "Films",
     "nav.education": "Film Education",
     "nav.programs": "Film Programs",
@@ -19,6 +21,8 @@ export const ui = {
   de: {
     "footer.home": "Startseite",
     "header.skip": "Zum Hauptinhalt springen",
+    "nav.main": "Hauptnavigation",
+    "nav.footer": "Fußzeile",
     "nav.films": "Filme",
     "nav.education": "Filmvermittlung",
     "nav.programs": "Filmprogramme",

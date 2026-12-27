@@ -15,12 +15,15 @@ In recent days the tooling for frontend development has improved a lot. After ex
     src="/assets/images/typo3-vite-hmr-screenrecording.mp4"
     width="1920"
     height="1080"
-    autoplay
+    aria-label="Screen recording: hot module reloading with Vite and TYPO3"
+    aria-describedby="hmr-description"
     loop
     controls
     muted
   ></video>
 </div>
+
+<p id="hmr-description">The silent recording shows a code editor next to a browser with two cards. Each time the card's stylesheet is saved, the browser updates at once without reloading the page: the background turns aquamarine, then the border becomes thicker, dashed and finally blue.</p>
 
 Using [DDEV](https://ddev.readthedocs.io/en/stable/) as a local PHP development environment, the [ddev-viteserve add-on](https://github.com/torenware/ddev-viteserve) already got me half the way there. The CLI command `ddev vite-serve start` start's the Vite dev server and exposes it at port 5173 on the DDEV server.
 

@@ -18,6 +18,6 @@ allPosts = allPosts.sort(
 
 <BaseLayout title={frontmatter.title} lang={frontmatter.lang}>
   <ul>
-    {allPosts.map((post) => <BlogItem post={post} />)}
+    {allPosts.map((post) => <BlogItem post={post} lang={frontmatter.lang} />)}
   </ul>
 </BaseLayout>

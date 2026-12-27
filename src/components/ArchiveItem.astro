@@ -5,7 +5,7 @@ const { item } = Astro.props;
 
 <div class="card">
   <div class="grid">
-    <Image class="screenshot" src={item.img} alt="Screenshot of {item.title}" />
+    <Image class="screenshot" src={item.img} alt={`Screenshot of ${item.title}, ${item.date}`} />
     <a href={item.link}>{item.date}</a>
   </div>
 </div>
@@ -15,7 +15,7 @@ const { item } = Astro.props;
     position: relative;
 
     &:focus-within {
-      outline: 2px solid black;
+      outline: 2px solid var(--color-text);
       outline-offset: 2px;
     }
   }

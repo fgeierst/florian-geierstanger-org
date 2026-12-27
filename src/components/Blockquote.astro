@@ -1,16 +1,14 @@
 ---
-const { author, url, lang="en" } = Astro.props;
+const { author, url, lang } = Astro.props;
 ---
 
 <figure class="blockquote" lang={lang}>
   <blockquote cite={url}>
-    <p>
-      <slot />
-    </p>
+    <slot />
   </blockquote>
   <figcaption>
-    &mdash;
-    <a href={url}>{author}</a>
+    &mdash;{" "}
+    {url ? <a href={url}>{author}</a> : author}
   </figcaption>
 </figure>
 

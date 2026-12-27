@@ -14,6 +14,7 @@ const allMdPages = Object.values(
 allMdPages.forEach((page) => {
   pages.push({
     title: page.frontmatter.title,
+    lang: page.frontmatter.lang,
     id: "/" + page.url.substring(1).replace(":", "/"),
   });
 });
@@ -24,7 +25,8 @@ const allAstroPages = Object.values(
 allAstroPages.forEach((page) => {
   pages.push({
     title: page?.frontmatter?.title,
-    id: page.url,
+    lang: page?.frontmatter?.lang,
+    id: page.url || "/",
   });
 });
 
@@ -40,7 +42,7 @@ pages.sort((a, b) => {
     {
       pages.map((item) => (
         <li>
-          <a href={`${item.id}`}>{item.title}</a>
+          <a href={`${item.id}`} lang={item.lang}>{item.title}</a>
         </li>
       ))
     }

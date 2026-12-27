@@ -32,7 +32,7 @@ const navItems = [
 ---
 
 <a class="skip-link" href="#main">{t("header.skip")}</a>
-<nav>
+<nav aria-label={t("nav.main")}>
   <ul>
     {
       navItems.map((item) => (
@@ -98,6 +98,12 @@ const navItems = [
 
       &:hover {
         text-decoration: underline;
+      }
+
+      &[aria-current="page"] {
+        text-decoration: underline;
+        text-decoration-color: currentColor;
+        text-decoration-thickness: 2px;
       }
     }
   }
