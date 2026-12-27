@@ -52,5 +52,12 @@ pages.sort((a, b) => {
 <style>
   ol a {
     text-decoration: none;
+
+    /* Touch browsers apply :hover on tap */
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 </style>

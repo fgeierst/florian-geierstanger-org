@@ -24,5 +24,12 @@ const localDate = formatDate(post.frontmatter.publishDate, lang, "short");
 <style>
   a {
     text-decoration: none;
+
+    /* Touch browsers apply :hover on tap */
+    @media (hover: hover) {
+      &:hover {
+        text-decoration: underline;
+      }
+    }
   }
 </style>
