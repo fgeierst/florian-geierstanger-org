@@ -1,0 +1,17 @@
+/*
+  Cross-document view transitions: pages cross-fade on same-origin navigation.
+  Browsers without support navigate as usual.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+/*
+  Post titles morph between blog list and post, see postTransitionName().
+  Shrink-wrap the heading, so both snapshots have a similar aspect ratio.
+*/
+.page-title[style*="view-transition-name"] {
+  width: fit-content;
+}

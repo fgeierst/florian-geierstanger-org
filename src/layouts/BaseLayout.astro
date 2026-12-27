@@ -8,6 +8,7 @@ let {
   date,
   lang = "de",
   description,
+  titleTransitionName,
 } = Astro.props.frontmatter || Astro.props;
 const siteTitle = "Florian Geierstanger";
 ---
@@ -44,7 +45,18 @@ const siteTitle = "Florian Geierstanger";
       <main class="main layout-grid" id="main">
         {date && <p class="date">{date}</p>}
 
-        {!hasTitleElement && <h1 class="page-title">{title}</h1>}
+        {!hasTitleElement && (
+          <h1
+            class="page-title"
+            style={
+              titleTransitionName && {
+                viewTransitionName: titleTransitionName,
+              }
+            }
+          >
+            {title}
+          </h1>
+        )}
 
         {description && <p class="description">{description}</p>}
         <slot />
