@@ -23,3 +23,9 @@ export function formatDate(
     day: "numeric",
   });
 }
+
+/** Shared by blog list and post, so the browser can match both titles. */
+export function postTransitionName(url: string) {
+  const slug = url.split("/").filter(Boolean).pop() ?? "";
+  return `post-${slug.replace(/[^\w-]/g, "-")}`;
+}

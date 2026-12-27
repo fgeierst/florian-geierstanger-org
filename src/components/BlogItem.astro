@@ -1,5 +1,5 @@
 ---
-import { formatDate } from "../i18n/utils";
+import { formatDate, postTransitionName } from "../i18n/utils";
 import { withTrailingSlash } from "../lib/url";
 
 export interface Props {
@@ -13,7 +13,11 @@ const localDate = formatDate(post.frontmatter.publishDate, lang, "short");
 
 <li class="post-preview">
   <a href={withTrailingSlash(post.url)}>
-    <span lang={post.frontmatter.lang}>{post.frontmatter.title}</span>
+    <span
+      lang={post.frontmatter.lang}
+      style={{ viewTransitionName: postTransitionName(post.url) }}
+      >{post.frontmatter.title}</span
+    >
     <span> ({localDate})</span>
   </a>
 </li>
@@ -21,9 +25,5 @@ const localDate = formatDate(post.frontmatter.publishDate, lang, "short");
 <style>
   a {
     text-decoration: none;
-
-    &:hover {
-      text-decoration: underline;
-    }
   }
 </style>

@@ -1,0 +1,18 @@
+/* Transitions are enabled inline in BaseLayout.astro */
+
+/*
+  Post titles morph between blog list and post, see postTransitionName().
+  Shrink-wrap the heading, so both snapshots have a similar aspect ratio.
+*/
+.page-title[style*="view-transition-name"] {
+  width: fit-content;
+}
+
+/*
+  Underline of the current nav link, see Header.astro.
+  Only stretch it horizontally, so it keeps its thickness while moving.
+*/
+::view-transition-old(nav-underline),
+::view-transition-new(nav-underline) {
+  height: 100%;
+}

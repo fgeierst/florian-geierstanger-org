@@ -8,6 +8,7 @@ let {
   date,
   lang = "de",
   description,
+  titleTransitionName,
 } = Astro.props.frontmatter || Astro.props;
 const siteTitle = "Florian Geierstanger";
 ---
@@ -18,6 +19,17 @@ const siteTitle = "Florian Geierstanger";
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title !== siteTitle ? `${title} — ` : ""} {siteTitle}</title>
+    {
+      /* Inline, because browsers may skip the transition if this rule is still
+      loading in an external stylesheet when the new page is revealed. */
+    }
+    <style is:inline>
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     {/* No favicon: keeps browsers from requesting /favicon.ico (404) */}
     <link rel="icon" href="data:," />
     <link rel="me" href="https://mastodon.social/@kinoauge" />
@@ -46,7 +58,18 @@ const siteTitle = "Florian Geierstanger";
       <main class="main layout-grid" id="main">
         {date && <p class="date">{date}</p>}
 
-        {!hasTitleElement && <h1 class="page-title">{title}</h1>}
+        {!hasTitleElement && (
+          <h1
+            class="page-title"
+            style={
+              titleTransitionName && {
+                viewTransitionName: titleTransitionName,
+              }
+            }
+          >
+            {title}
+          </h1>
+        )}
 
         {description && <p class="description">{description}</p>}
         <slot />
