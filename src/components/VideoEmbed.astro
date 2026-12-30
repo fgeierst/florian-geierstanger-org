@@ -10,6 +10,7 @@ interface Props {
   title: string;
   poster: ImageMetadata;
   posterAlt?: string;
+  posterPriority?: boolean;
   lang?: string;
   transcriptLang?: string;
   transcriptLabel?: string;
@@ -24,6 +25,7 @@ const {
   title,
   poster,
   posterAlt = "",
+  posterPriority = false,
   lang = "en",
   transcriptLang = lang,
   transcriptLabel,
@@ -84,6 +86,7 @@ const embedUrl = isVimeo
       <Image
         src={poster}
         alt={posterAlt}
+        priority={posterPriority}
         widths={posterWidths}
         sizes={poster.format === "svg" ? undefined : "(min-width: 1024px) 960px, 100vw"}
       />
@@ -156,7 +159,7 @@ const embedUrl = isVimeo
     border: 0;
   }
 
-  .screen > :global(img) { object-fit: contain; }
+  .screen > :global(img) { object-fit: cover; }
 
   .play:not([hidden]) {
     grid-area: 1 / 1;

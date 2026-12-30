@@ -28,8 +28,9 @@ function formatTime(value: number) {
   return hours ? `${hours}:${minutes}:${remainder}` : `${minutes}:${remainder}`;
 }
 
-const passages: { start: number; text: string }[] = [];
+const passages: { start: number; text: string; speaker?: string }[] = [];
 let previousEnd = 0;
+let previousSpeaker: string | undefined;
 for (const block of blocks) {
   if (/^(?:NOTE(?:[ \t]|\n|$)|STYLE(?:\n|$)|REGION(?:\n|$))/u.test(block)) continue;
   const lines = block.split("\n");
@@ -38,25 +39,32 @@ for (const block of blocks) {
   if (!timing) throw new Error(`Invalid cue in the video transcript: ${lines[0]}`);
 
   const start = seconds(timing[1]);
-  const text = lines.slice(timingIndex + 1).join(" ")
-    .replace(/<[^<>]*>/gu, "")
+  const cue = lines.slice(timingIndex + 1).join(" ");
+  const speaker = cue.match(/^<v[ \t]+([^<>]+)>/u)?.[1].trim();
+  // An optional paragraph-N cue identifier marks an editorial break without changing caption timing.
+  const startsParagraph = timingIndex === 1 && /^paragraph-\d+$/u.test(lines[0]);
+  const text = cue.replace(/<[^<>]*>/gu, "")
     .replace(/&(?:amp|lt|gt|nbsp|lrm|rlm);/gu, (entity) => entities[entity])
     .trim();
   if (!text) continue;
 
   const passage = passages.at(-1);
+  const speakerChanged = speaker && speaker !== previousSpeaker;
+  const afterPause = start - previousEnd >= 3;
   // Let subtitle fragments read as paragraphs, with breaks at pauses or sentence ends.
-  if (!passage || start - previousEnd >= 3 || (start - passage.start >= 25 && /[.!?][”"']?$/u.test(passage.text))) {
-    passages.push({ start, text });
+  const sentenceBreak = passage && start - passage.start >= 25 && /[.!?][”"']?$/u.test(passage.text);
+  if (!passage || speakerChanged || startsParagraph || afterPause || sentenceBreak) {
+    passages.push({ start, speaker: speakerChanged || afterPause ? speaker : undefined, text });
   } else {
     passage.text += ` ${text}`;
   }
   previousEnd = seconds(timing[2]);
+  previousSpeaker = speaker;
 }
 ---
 
-{passages.map(({ start, text }) => (
-  <p><time datetime={`PT${start}S`}>{formatTime(start)}</time> {text}</p>
+{passages.map(({ start, speaker, text }) => (
+  <p><time datetime={`PT${start}S`}>{formatTime(start)}</time> {speaker && <><strong>{speaker}:</strong>{" "}</>}{text}</p>
 ))}
 
 <style>

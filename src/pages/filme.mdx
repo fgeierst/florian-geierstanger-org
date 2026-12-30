@@ -4,22 +4,21 @@ layout: "../layouts/BaseLayout.astro"
 lang: "de"
 ---
 
-import { Image } from "astro:assets";
+import VideoEmbed from "../components/VideoEmbed.astro";
 import hero from "../assets/projekte/lernhaus_still.jpg";
+import lernhausTranscript from "../assets/projekte/lernhausfilm-bauhausplatz.de.vtt?raw";
 
-<figure class="layout-grid">
-  <Image
-    src={hero}
-    priority
-    widths={[400, 800, 1200]}
-    sizes={`(min-width: 1300px) 960px, calc(100vw - 2rem)`}
-    alt="Ein Schüler sitzt in einem großen offenen Raum und schreibt. Hinter ihm auf einem großen gelben Teppich ein Turm aus Holzbausteinen, mit denen er vieleicht gerade noch gespielt hat. In der Tiefe des Raumes weitere SchülerInnen die sich konzentriert beschäftigen."
-  />
-  <figcaption>
-    Architektur und Schulentwicklung. Szene in einem Lernhaus der Grundschule
-    Bauhausplatz (Foto: Franz Kastner)
-  </figcaption>
-</figure>
+<VideoEmbed
+  id="lernhausfilm-video"
+  provider="youtube"
+  videoId="VReiN666HV8"
+  title="Münchner Lernhauskonzept: Grundschule Bauhausplatz"
+  poster={hero}
+  posterAlt="Ein Schüler sitzt in einem großen offenen Raum und schreibt. Hinter ihm steht ein Turm aus Holzbausteinen auf einem gelben Teppich. Im Hintergrund arbeiten weitere Schülerinnen und Schüler."
+  posterPriority
+  lang="de"
+  transcriptVtt={lernhausTranscript}
+/>
 
 ## Filme
 
