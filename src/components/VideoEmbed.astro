@@ -81,7 +81,7 @@ const embedUrl = isVimeo
   data-blocked={messages.blocked}
   data-failed={messages.failed}
 >
-  <figure class="layout-grid">
+  <figure class:list={["layout-grid", { "with-transcript": hasTranscript }]}>
     <div class="screen" data-screen id={id} tabindex="-1" aria-label={title} role="group">
       <Image
         src={poster}
@@ -132,7 +132,7 @@ const embedUrl = isVimeo
 </script>
 
 <style>
-  video-embed figure { margin-block-end: var(--space-50); }
+  video-embed figure.with-transcript { margin-block-end: var(--space-50); }
 
   .screen {
     grid-column: fullwidth;

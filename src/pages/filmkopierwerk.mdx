@@ -5,18 +5,19 @@ lang: "de"
 ---
 
 import Credits from "../components/Credits.astro";
-import { Image } from "astro:assets";
+import VideoEmbed from "../components/VideoEmbed.astro";
 import hero from "../assets/projekte/kopierwerk_still.jpg";
 
-<figure class="layout-grid">
-  <Image
-    src={hero}
-    priority
-    widths={[400, 800, 1200]}
-    sizes={`(min-width: 1300px) 960px, calc(100vw - 2rem)`}
-    alt="Kopierwerkstechnikerin beim Prüfen eines Negativs"
-  />
-</figure>
+<VideoEmbed
+  id="filmkopierwerk-video"
+  provider="vimeo"
+  videoId="191654905"
+  title="Filmkopierwerk (stumm)"
+  poster={hero}
+  posterAlt="Kopierwerkstechnikerin beim Prüfen eines Negativs"
+  posterPriority
+  lang="de"
+/>
 
 Die Tätigkeit der Kopierwerkstechniker ist eine manuelle, in der Dunkelkammer prüfen sie mit den Fingerspitzen Meter für Meter jede einzelne Filmrolle auf Beschädigungen. Bis in die 80er Jahre wurden alle Fernsehbeiträge auf Film gedreht, von der aktuellen Nachricht bis zum Spielfilm. Die ARD-Anstalten und das ZDF betrieben eigene Anlagen, um die belichteten Filmrollen zu entwickeln. Von der Ära des Mediums Film zeugte als letztes noch das Filmkopierwerk des Südwestrundfunks in Baden-Baden. Mit einer 16mm-Kamera und zwei Rollen s/w Umkehrmaterial dokumentierten wir die Arbeit an der Entwicklungsmaschiene der Firma ARRI bei ihrem letzten Einsatz am 26. November 2012. Unsere Aufnahmen zeigen vielfältige Kopierfehler, Helligkeitsschwankungen, Schmutzpartikel und Verletzungen. Nach der Stillegung der Entwicklungsmaschine musste das 16mm-Material „von Hand“ entwickelt werden.
 
