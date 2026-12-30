@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Able Player with YouTube — Performance test</title>
+  <link rel="stylesheet" href="test.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ableplayer@5.1.0/build/ableplayer.min.css">
+  <script defer src="https://code.jquery.com/jquery-3.7.1.slim.min.js" integrity="sha256-kmHvs0B+OpCW5GVHUNjv9rOmY0IvSIRcf7zGUDTDQM8=" crossorigin="anonymous"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/ableplayer@5.1.0/build/ableplayer.min.js"></script>
+</head>
+<body>
+  <header class="prose">
+    <a href="../video-transcript-performance.html">← Performance study</a>
+    <h1>Able Player with YouTube</h1>
+    <p>Loads Able Player and YouTube on arrival. The player’s timed transcript uses a short local caption excerpt.</p>
+  </header>
+  <main>
+    <div class="stage able-stage" id="screen">
+      <video id="player" data-able-player data-youtube-id="93UgG72os8M" data-poster="poster.svg" preload="metadata" playsinline>
+        <track kind="captions" src="excerpt.en.vtt" srclang="en" label="English excerpt" default>
+      </video>
+    </div>
+    <div class="prose">
+      <p class="status" id="status" role="status"></p>
+      <p><a href="https://www.youtube.com/watch?v=93UgG72os8M">Watch Keyboard Compatibility on YouTube</a></p>
+      <details>
+        <summary>Read transcript</summary>
+        <p><strong>Excerpt:</strong> “Not being able to use your computer because your mouse doesn’t work, is frustrating.”</p>
+        <p><em>Visual:</em> A mouse falls off the desk and stops working.</p>
+        <p><a href="https://www.w3.org/WAI/perspective-videos/keyboard/#transcript">Read the full descriptive transcript at W3C WAI</a>.</p>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

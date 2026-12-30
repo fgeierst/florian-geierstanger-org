@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
+  <rect width="960" height="540" fill="#282c34"/>
+  <g transform="translate(335 96)">
+    <rect width="290" height="108" rx="12" fill="none" stroke="#9be3d1" stroke-width="4"/>
+    <path d="M26 27h23m18 0h23m18 0h23m18 0h23m18 0h23m18 0h23M26 53h23m18 0h23m18 0h23m18 0h23m18 0h23m18 0h23M26 80h45m18 0h112m18 0h35" stroke="#9be3d1" stroke-width="6" stroke-linecap="round"/>
+  </g>
+  <text x="480" y="387" fill="#fcfcfd" font-family="system-ui, sans-serif" font-size="38" text-anchor="middle">Keyboard Compatibility</text>
+  <text x="480" y="432" fill="#9be3d1" font-family="system-ui, sans-serif" font-size="22" text-anchor="middle">W3C Web Accessibility Perspectives</text>
+</svg>

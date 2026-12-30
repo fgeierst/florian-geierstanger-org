@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Immediate YouTube iframe — Performance test</title>
+  <link rel="stylesheet" href="test.css">
+  <script defer src="native.js"></script>
+</head>
+<body>
+  <header class="prose">
+    <a href="../video-transcript-performance.html">← Performance study</a>
+    <h1>Immediate YouTube iframe</h1>
+    <p>Opens a connection to YouTube as soon as you visit this test.</p>
+  </header>
+  <main>
+    <div class="stage screen" id="screen">
+      <iframe id="player" src="https://www.youtube.com/embed/93UgG72os8M?enablejsapi=1&amp;playsinline=1&amp;rel=0" title="W3C Web Accessibility Perspectives: Keyboard Compatibility" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>
+    </div>
+    <div class="prose">
+      <p class="status" id="status" role="status"></p>
+      <p><a href="https://www.youtube.com/watch?v=93UgG72os8M">Watch Keyboard Compatibility on YouTube</a></p>
+      <details>
+        <summary>Read transcript</summary>
+        <p><strong>Excerpt:</strong> “Not being able to use your computer because your mouse doesn’t work, is frustrating.”</p>
+        <p><em>Visual:</em> A mouse falls off the desk and stops working.</p>
+        <p><a href="https://www.w3.org/WAI/perspective-videos/keyboard/#transcript">Read the full descriptive transcript at W3C WAI</a>.</p>
+      </details>
+    </div>
+  </main>
+</body>
+</html>

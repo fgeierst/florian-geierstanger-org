@@ -1,0 +1,67 @@
+---
+interface Props {
+  source: string;
+}
+
+const { source } = Astro.props;
+const blocks = source.replace(/^\uFEFF/u, "").replace(/\r\n?/g, "\n").trimEnd().split(/\n(?:[ \t]*\n)+/u);
+const header = blocks.shift();
+if (!header || !/^WEBVTT(?:[ \t].*)?(?:\n|$)/u.test(header)) {
+  throw new Error("Expected a WEBVTT header in the video transcript source.");
+}
+
+const timestampPattern = String.raw`(?:\d{2,}:)?[0-5]\d:[0-5]\d\.\d{3}`;
+const timingLine = new RegExp(`^(${timestampPattern})[ \\t]+-->[ \\t]+(${timestampPattern})(?:[ \\t].*)?$`, "u");
+const entities: Record<string, string> = {
+  "&amp;": "&", "&lt;": "<", "&gt;": ">", "&nbsp;": "\u00a0", "&lrm;": "\u200e", "&rlm;": "\u200f",
+};
+
+function seconds(timestamp: string) {
+  return timestamp.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+}
+
+function formatTime(value: number) {
+  const wholeSeconds = Math.floor(value);
+  const hours = Math.floor(wholeSeconds / 3600);
+  const minutes = String(Math.floor((wholeSeconds % 3600) / 60)).padStart(2, "0");
+  const remainder = String(wholeSeconds % 60).padStart(2, "0");
+  return hours ? `${hours}:${minutes}:${remainder}` : `${minutes}:${remainder}`;
+}
+
+const passages: { start: number; text: string }[] = [];
+let previousEnd = 0;
+for (const block of blocks) {
+  if (/^(?:NOTE(?:[ \t]|\n|$)|STYLE(?:\n|$)|REGION(?:\n|$))/u.test(block)) continue;
+  const lines = block.split("\n");
+  const timingIndex = timingLine.test(lines[0]) ? 0 : 1;
+  const timing = lines[timingIndex]?.match(timingLine);
+  if (!timing) throw new Error(`Invalid cue in the video transcript: ${lines[0]}`);
+
+  const start = seconds(timing[1]);
+  const text = lines.slice(timingIndex + 1).join(" ")
+    .replace(/<[^<>]*>/gu, "")
+    .replace(/&(?:amp|lt|gt|nbsp|lrm|rlm);/gu, (entity) => entities[entity])
+    .trim();
+  if (!text) continue;
+
+  const passage = passages.at(-1);
+  // Let subtitle fragments read as paragraphs, with breaks at pauses or sentence ends.
+  if (!passage || start - previousEnd >= 3 || (start - passage.start >= 25 && /[.!?][”"']?$/u.test(passage.text))) {
+    passages.push({ start, text });
+  } else {
+    passage.text += ` ${text}`;
+  }
+  previousEnd = seconds(timing[2]);
+}
+---
+
+{passages.map(({ start, text }) => (
+  <p><time datetime={`PT${start}S`}>{formatTime(start)}</time> {text}</p>
+))}
+
+<style>
+  time {
+    font-variant-numeric: tabular-nums;
+    margin-inline-end: var(--space-50);
+  }
+</style>

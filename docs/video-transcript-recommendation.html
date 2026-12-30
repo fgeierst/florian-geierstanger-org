@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video and transcript — Recommendation</title>
+  <style>
+    @font-face { font-family: Rubik; src: url('../public/assets/Rubik.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfcfd;
+      --ink: #282c34;
+      --accent: #135e52;
+      --rule: color-mix(in srgb, var(--ink) 25%, var(--paper));
+      --wash: color-mix(in srgb, var(--accent) 9%, var(--paper));
+      --text: 640px;
+      --wide: 960px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #282c34; --ink: #fcfcfd; --accent: #9be3d1; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: clamp(1rem, .5rem + 1vw, 1.15rem)/1.55 Rubik, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+    header, main, footer { max-width: calc(var(--wide) + 2rem); margin-inline: auto; padding-inline: 1rem; }
+    header { padding-block: clamp(2rem, 7vw, 5rem) 2rem; }
+    footer { padding-block: 2rem 4rem; }
+    section { padding-block: 2rem; border-block-start: 1px solid var(--rule); }
+    .prose { max-width: var(--text); margin-inline: auto; }
+    h1, h2, h3 { font-weight: 500; line-height: 1.23; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 7vw, 4.3rem); margin: .65rem 0 1rem; letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin: .35rem 0 1rem; }
+    h3 { font-size: 1.15em; margin-block: 1.5rem .75rem; }
+    p, ul, ol, dl { margin-block: .75rem; }
+    li + li { margin-block-start: .45rem; }
+    a { color: inherit; text-underline-offset: .16em; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    code { font-size: .88em; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; padding: 0; list-style: none; }
+    nav li + li { margin: 0; }
+    nav a { display: inline-block; padding-block: .3rem; }
+    .research-nav { border-block-end: 1px solid var(--rule); margin-block-end: 1.5rem; }
+    .research-nav [aria-current="page"] { display: inline-block; padding-block: .3rem; font-weight: 600; border-block-end: 2px solid currentColor; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .intro { font-size: 1.16em; }
+    .note { padding: .25rem 1rem; border-inline-start: .25rem solid var(--accent); background: var(--wash); }
+    dt { font-weight: 500; margin-block-start: .9rem; }
+    dd { margin: .25rem 0 0; }
+    @media print {
+      :root { color-scheme: light; --paper: white; --ink: #282c34; --accent: #135e52; }
+      header, footer { padding-block: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="prose">
+      <nav class="research-nav" aria-label="Research pages">
+        <ul>
+          <li><a href="video-transcript-design.html">Design study</a></li>
+          <li><a href="video-transcript-ux.html">UX flows</a></li>
+          <li><a href="video-transcript-performance.html">Performance</a></li>
+          <li><span aria-current="page">Recommendation</span></li>
+        </ul>
+      </nav>
+      <p class="eyebrow">Recommendation · florian.geierstanger.org · 30 December 2026</p>
+      <h1>Ship the transcript with a click-to-load video</h1>
+      <p class="intro">Use a local poster, load YouTube only on Play, and keep the descriptive transcript and direct watch link in the page. Pilot the pattern on one video you control before rolling it out.</p>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#decision">First release</a></li>
+          <li><a href="#evidence">Evidence</a></li>
+          <li><a href="#alternatives">Alternatives</a></li>
+          <li><a href="#pilot">Pilot and release gates</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="decision" aria-labelledby="decision-title">
+      <div class="prose">
+        <p class="eyebrow">01 / First release</p>
+        <h2 id="decision-title">Keep watching and reading independent</h2>
+        <ul>
+          <li><strong>Use the existing grid.</strong> Reserve the wide figure’s footprint for poster and player. Put the caption, “Watch on YouTube” link and transcript in the usual reading column. Add the opt-in YouTube component alongside the existing video component so Vimeo callers can keep their current setup. See the <a href="video-transcript-design.html#site">site measurements and component fit</a>.</li>
+          <li><strong>Center the Play control and give it words.</strong> Pilot a high-contrast button with the triangle and visible “Play video” text. Distinguish repeated controls with short clip titles where needed, and start the accessible name with the visible wording. Compare with the <a href="video-transcript-design.html#prototype">centered icon-only prototype</a> on real <a href="video-transcript-ux.html#voice">voice-control tasks</a> before considering a more compact control. A hidden name helps screen-reader users but does not give someone a visible phrase to say.</li>
+          <li><strong>Render the text in HTML.</strong> Use a native “Read transcript” disclosure for short clips and open text with jump and return links when the video is the main content. Add stable scene headings and timestamps where useful. Include speech, meaningful sounds and essential visuals, with visible language labels and matching HTML language metadata. Review the video’s captions and applicable audio description separately.</li>
+        </ul>
+      </div>
+    </section>
+    <section id="evidence" aria-labelledby="evidence-title">
+      <div class="prose">
+        <p class="eyebrow">02 / Evidence and limits</p>
+        <h2 id="evidence-title">The network benefit is measured; the UX still needs testing</h2>
+        <p>In the <a href="video-transcript-performance.html#results">headless Edge lab comparison</a>, the poster used 5 local requests, 0 external requests and 29.7 KiB total before Play on both connection profiles. Over the first eight seconds of unthrottled navigation, the immediate iframe used 25 requests (21 external) and 1,252.2 KiB total; eager Able Player 5.1.0 with YouTube used 29 (24 external) and 1,371.1 KiB. These are medians of three cold runs per variant and profile. The test measured no lazy Able Player setup. Under throttling, some responses can finish after the cutoff, so fewer transferred bytes in that window don’t establish a lighter player.</p>
+        <p>Click-to-load moves the wait to the Play action. Under the <a href="video-transcript-performance.html#method">constrained lab profile</a>, median time from Play was 33 ms to the second animation-frame callback (a proxy for loading feedback), 5,098 ms to API readiness and 6,740 ms to YouTube reporting playback. These <a href="video-transcript-performance.html#reading">interaction milestones</a> don’t time the first visible video frame or measure perceived wait or field Core Web Vitals. The same prototype kept its transcript open with YouTube blocked and exposed the transcript and watch link at 320 CSS px with JavaScript off.</p>
+        <p>The <a href="video-transcript-design.html#research">observed reference pages</a> demonstrate headings for ideas, timestamps for moments and cue selection while paused. They don’t establish this site’s preferred reading pattern. Discovery, speech targeting, finding one’s place at high magnification and the need for seeking are <a href="video-transcript-ux.html#validate">pilot hypotheses</a>; the illustrated flows haven’t been tested with participants or assistive technology.</p>
+      </div>
+    </section>
+    <section id="alternatives" aria-labelledby="alternatives-title">
+      <div class="prose">
+        <p class="eyebrow">03 / Alternatives</p>
+        <h2 id="alternatives-title">Change the reading pattern or player when the task warrants it</h2>
+        <dl>
+          <dt>Open text or a separate transcript page</dt>
+          <dd>Prefer open text for browsing, browser Find or reliable scene links. Use a <a href="video-transcript-design.html#options">dedicated transcript page</a> for a long film or multiple language editions when each needs its own URL; link each named edition by the player and give readers a route back.</dd>
+          <dt>Immediate iframe</dt>
+          <dd>Consider it only on a watch-first page if starting the player before the visitor presses Play is worth the observed network cost and third-party contact on entry. It cannot meet the first release’s no-contact-before-Play requirement.</dd>
+          <dt>Explicit seeking, then synchronized following if needed</dt>
+          <dd>If readers repeatedly try to revisit a scene, add a separate seek control for ready playback states. Verify that it preserves focus, page position and paused or playing state; YouTube can <a href="video-transcript-ux.html#paths">start playback from a cued state</a>. Pilot click-initialized <a href="video-transcript-design.html#players">Able Player</a> if people need to follow playback, search caption text or customize captions. Use reviewed local WebVTT for the transcript; YouTube’s caption text can’t drive it. Reserve room for the controls and measure the lazy build afresh. Keep following opt-in and retain normal-flow HTML. If richer controls are needed without the YouTube embed, consider Able Player with self-hosted media and budget for encoding, bandwidth and delivery.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="pilot" aria-labelledby="pilot-title">
+      <div class="prose">
+        <p class="eyebrow">04 / Pilot and release gates</p>
+        <h2 id="pilot-title">Prove the reading route and recovery before publishing the embed</h2>
+        <p>Start with one controlled YouTube video, a local poster and reviewed text. Use a longer open-transcript lesson and a two-video page as pilot fixtures. Apply the <a href="video-transcript-design.html#build">build brief</a>, then check these gates on the actual embed and chosen wrapper:</p>
+        <ol>
+          <li><strong>No early contact.</strong> With a fresh cache-disabled session, initial load, hover, focus, transcript and scene navigation make zero YouTube or Google media requests. Repeat on real iOS Safari; verify first activation, playback or a usable in-frame Play control if autoplay is denied.</li>
+          <li><strong>Operable playback and recovery.</strong> Keyboard and screen-reader users can enter, play, pause, enable captions and exit in both directions. Focus stays visible and moves predictably if a focused control is replaced; it stays put if the user has moved on. For slow, blocked or unavailable embeds, the space stays reserved and <a href="video-transcript-ux.html#recovery">status, the watch link and the open transcript</a> remain usable. With scripts off, the watch link and HTML reading path still work.</li>
+          <li><strong>Independent reading and targeting.</strong> Check 320 CSS px, 200% text enlargement, light/dark and Windows forced colors. Verify Find and scene links on target browsers, particularly into a disclosure. Confirm that a reader can recover essential information without playing the video and that spoken commands can select the intended clip on a two-video page.</li>
+        </ol>
+        <h3>Pending platform and participant checks</h3>
+        <p>Run desktop keyboard checks, NVDA with Firefox, VoiceOver with Safari, Windows ZoomText Full and Docked separately from browser zoom, macOS Voice Control with Safari, and Windows Voice Access with Edge. Check speech targets both on the site and inside the real player. In the <a href="video-transcript-ux.html#validate">formative pilot</a>, observe people reading first, playing with captions and returning to a paused clip, and recovering from a blocked embed. Record independent, prompted or blocked completion, plus wrong targets and lost focus or reading position.</p>
+        <div class="note"><p><strong>Release decision:</strong> Fix and rerun failed gates before enabling the embed; the HTML transcript and watch link can stand alone while blockers are resolved. Use open text where discovery or scene links fail in a disclosure. Keep the visible Play label unless testing supports the icon-only option, and add seeking only when the pilot shows repeated demand and the playback and focus checks pass.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="prose"><p class="eyebrow">Florian Geierstanger · Video component design study</p></div></footer>
+</body>
+</html>

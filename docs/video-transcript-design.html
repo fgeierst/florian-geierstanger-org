@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video and transcript — Design study</title>
+  <style>
+    @font-face { font-family: Rubik; src: url('../public/assets/Rubik.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfcfd;
+      --ink: #282c34;
+      --accent: #135e52;
+      --rule: color-mix(in srgb, var(--ink) 25%, var(--paper));
+      --panel: color-mix(in srgb, var(--ink) 5%, var(--paper));
+      --wash: color-mix(in srgb, var(--accent) 9%, var(--paper));
+      --text: 640px;
+      --wide: 960px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #282c34; --ink: #fcfcfd; --accent: #9be3d1; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: clamp(1rem, .5rem + 1vw, 1.15rem)/1.55 Rubik, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+    header, main, footer { max-width: calc(var(--wide) + 2rem); margin-inline: auto; padding-inline: 1rem; }
+    header { padding-block: clamp(2rem, 7vw, 5rem) 2rem; }
+    footer { padding-block: 2rem 4rem; }
+    section { padding-block: 2rem; border-block-start: 1px solid var(--rule); }
+    .prose { max-width: var(--text); margin-inline: auto; }
+    h1, h2, h3, h4 { font-weight: 500; line-height: 1.23; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 7vw, 4.3rem); margin: .65rem 0 1rem; letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin: .35rem 0 1rem; }
+    h3 { font-size: 1.15em; margin-block: 1.5rem .75rem; }
+    h4 { font-size: 1em; margin-block: 1em .25em; }
+    p, ul, ol, dl { margin-block: .75rem; }
+    li + li { margin-block-start: .45rem; }
+    a { color: inherit; text-decoration-color: currentColor; text-underline-offset: .16em; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    code { font-size: .88em; overflow-wrap: anywhere; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.15rem; padding: 0; list-style: none; }
+    nav li + li { margin: 0; }
+    nav a { display: inline-block; padding-block: .3rem; }
+    .research-nav { border-block-end: 1px solid var(--rule); margin-block-end: 1.5rem; }
+    .research-nav [aria-current="page"] { display: inline-block; padding-block: .3rem; font-weight: 600; border-block-end: 2px solid currentColor; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .intro { font-size: 1.16em; }
+    .note { border-inline-start: .25rem solid var(--accent); background: var(--wash); padding: 1rem; }
+    .note > :first-child { margin-top: 0; }
+    .note > :last-child { margin-bottom: 0; }
+    .pair, .option-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr)); gap: 1.25rem; margin-block: 1.5rem; }
+    figure { margin: 1.5rem 0; min-width: 0; }
+    .pair figure { margin: 0; }
+    figcaption { font-size: .9em; margin-block-start: .7rem; }
+    .card { border: 1px solid var(--rule); border-radius: .5rem; padding: 1rem; min-width: 0; }
+    .card h3 { margin-block-start: .35rem; }
+    .plate { background: var(--panel); border: 1px solid var(--rule); border-radius: .5rem; padding: clamp(.65rem, 2.3vw, 1.25rem); }
+    .plate p { margin-block: .4rem; }
+    .plate-label { font-size: .76rem; font-weight: 500; margin-block-end: .55rem; }
+    .screen { display: grid; align-items: center; background: #282c34; color: #fcfcfd; min-height: 7.5rem; padding: .65rem; font-size: .82rem; }
+    .screen-split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; }
+    .screen > span { text-align: center; }
+    .pane { align-self: stretch; background: #fcfcfd; color: #282c34; padding: .55rem; overflow-wrap: anywhere; }
+    .pane p + p { border-top: 1px solid #b9bdc4; padding-top: .3rem; }
+    .controls { border: 1px solid var(--rule); background: var(--paper); padding: .35rem .55rem; font-size: .78rem; }
+    .outline, .sheet { background: var(--paper); border: 1px solid var(--rule); padding: .65rem .8rem; font-size: .85rem; }
+    .outline { max-width: 85%; margin-block-start: .65rem; }
+    .sheet { margin-block-start: .55rem; overflow-wrap: anywhere; }
+    .sample-cue { background: var(--wash); border-inline-start: .2rem solid var(--accent); padding-inline-start: .45rem; }
+    .poster { position: relative; margin: 0; overflow: hidden; background: #282c34; color: #fcfcfd; }
+    .poster img { display: block; inline-size: 100%; block-size: auto; aspect-ratio: 16 / 9; object-fit: contain; }
+    .play { position: absolute; inset: auto auto 8% 4%; display: inline-block; padding: .45rem .65rem; border: 2px solid currentColor; border-radius: .5rem; background: #282c34; color: #fcfcfd; font-weight: 500; }
+    .play-centered {
+      position: absolute;
+      inset: 50% auto auto 50%;
+      transform: translate(-50%, -50%);
+      display: grid;
+      place-items: center;
+      inline-size: 4rem;
+      block-size: 2.75rem;
+      border: 2px solid #fcfcfd;
+      border-radius: .5rem;
+      background: #282c34;
+      color: #fcfcfd;
+    }
+    .demo { margin-block: 1.5rem; padding: 0 0 1rem; border: 1px solid var(--rule); }
+    .demo .prose { padding-inline: 1rem; }
+    .demo h3 { font-size: 1.4em; }
+    .demo figure { margin-block: 0; }
+    .demo-minimal { margin-block: 1rem 2rem; }
+    .demo-minimal .prose { padding: 0; }
+    .demo-minimal details { padding: 0; }
+    .demo-minimal figcaption { margin-block-start: .5rem; }
+    .scene-notes { font-size: .9em; }
+    .media-meta { font-size: .9em; font-style: italic; }
+    details { padding-block: .5rem; }
+    summary { cursor: pointer; width: fit-content; min-height: 2.75rem; padding-block: .55rem; text-decoration: underline; text-underline-offset: .16em; }
+    .scene { border-block-start: 1px solid var(--rule); margin-block-start: .75rem; }
+    .scene h4 { display: flex; flex-wrap: wrap; gap: .25rem .75rem; }
+    .scene time { font-variant-numeric: tabular-nums; color: var(--accent); }
+    .thumbs { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; align-items: start; }
+    .thumbs .sheet { margin-top: 0; }
+    .decision { margin-block: 1.25rem; }
+    .decision dt { font-weight: 500; margin-block-start: 1rem; }
+    .decision dd { margin: .3rem 0 0; }
+    .state-list { padding-inline-start: 1.4rem; }
+    @media print {
+      :root { color-scheme: light; --paper: white; --ink: #282c34; --accent: #135e52; }
+      header, footer { padding-block: 1rem; }
+      figure, .card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="prose">
+      <nav class="research-nav" aria-label="Research pages">
+        <ul>
+          <li><span aria-current="page">Design study</span></li>
+          <li><a href="video-transcript-ux.html">UX flows</a></li>
+          <li><a href="video-transcript-performance.html">Performance</a></li>
+          <li><a href="video-transcript-recommendation.html">Recommendation</a></li>
+        </ul>
+      </nav>
+      <p class="eyebrow">Design study · florian.geierstanger.org · 30 December 2026</p>
+      <h1>Video and transcript</h1>
+      <p class="intro">Give the film a wide frame and the transcript the same reading column as the article. Let people read it before they decide whether to load YouTube.</p>
+      <nav aria-label="In this study">
+        <ul>
+          <li><a href="#research">Browser research</a></li>
+          <li><a href="#site">Site fit</a></li>
+          <li><a href="#options">Options</a></li>
+          <li><a href="#prototype">Prototype</a></li>
+          <li><a href="#players">Player comparison</a></li>
+          <li><a href="#build">Build brief</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="research" aria-labelledby="research-title">
+      <div class="prose">
+        <p class="eyebrow">01 / Browser research</p>
+        <h2 id="research-title">Reading and following along are different jobs</h2>
+        <p>I inspected the signed-in course pages in Edge, opened each interactive transcript and tried cue selection. The figures reconstruct the observed layouts with sample text. The findings apply to the pages linked here; mobile and assistive-technology behavior were not audited on the reference sites.</p>
+      </div>
+      <div class="pair">
+        <figure>
+          <div class="plate" aria-hidden="true">
+            <div class="plate-label">PRACTICAL ACCESSIBILITY · CHAPTER 6.3</div>
+            <div class="screen screen-split"><span>▶ &nbsp; Chapter video</span><div class="pane"><strong>Transcript</strong><p>Search transcript</p><p>00:35 &nbsp; Example cue</p></div></div>
+            <div class="controls">Play · Captions · Transcript · Chapters</div>
+            <div class="outline"><strong>Table of Contents</strong><br>Buttons · Links · Choosing between them<br><br>Edited chapter text with code and examples</div>
+          </div>
+          <figcaption><strong>Sara Soueidan:</strong> Vimeo’s search-and-seek panel occupies the right side of the player. The chapter’s table of contents and written lesson live separately, below it.</figcaption>
+        </figure>
+        <figure>
+          <div class="plate" aria-hidden="true">
+            <div class="plate-label">DEQUE UNIVERSITY · INTERACTIVE TRANSCRIPTS</div>
+            <div class="screen"><span>▶ &nbsp; Demonstration video</span></div>
+            <div class="controls">Play · Captions · Hide transcript · Preferences</div>
+            <div class="outline"><strong>Transcript</strong> &nbsp; ☑ Auto scroll<br><p>First caption phrase</p><p class="sample-cue">Selected caption phrase</p><p>Next caption phrase</p></div>
+          </div>
+          <figcaption><strong>Deque University:</strong> Able Player opens a separate transcript panel from the control bar. The panel has its own scrolling and a setting for following playback; the selected cue is highlighted.</figcaption>
+        </figure>
+      </div>
+      <div class="prose">
+        <h3>Practical Accessibility · Two ways into the material</h3>
+        <p><a href="https://practical-accessibility.today/chapters/introduction/">Chapter 1</a> explains that chapters come in video and text formats and that the text supplies code and live examples. <a href="https://practical-accessibility.today/chapters/buttons-vs-links/">Chapter 6.3, Buttons vs. Links</a>, shows both: the page has a headed, linkable lesson with an expanded contents list, and the embedded Vimeo player (<code>player.vimeo.com</code>) provides separate caption and transcript controls. I opened the transcript, saw a search field and timestamped options, and could select a cue while the player remained paused. This suggests two levels of navigation: headings for ideas, timestamps for moments. The written lesson is an editorial companion; its presence doesn’t establish that it is a verbatim or descriptive transcript.</p>
+        <h3>Deque University · Let the reader control the playhead</h3>
+        <p>In <a href="https://dequeuniversity.com/class/multimedia-part-1/transcripts/interactive">Interactive Transcripts</a>, Able Player wraps a native HTML <code>&lt;video&gt;</code> element. Its “Show transcript” button becomes “Hide transcript”, and the opened panel exposes “Auto scroll”, checked in the demo. Selecting the cue starting at 7.42 seconds moved the paused video to about 7.43 seconds and highlighted the cue. The separate <a href="https://dequeuniversity.com/class/multimedia-part-1/transcripts/methods-of-presenting">Methods of Presenting Transcripts</a> lesson demonstrates same-page text with a skip link, a separate transcript page linked below the player, and a screenshot of TED’s interactive transcript. The useful behavior to borrow is deliberate seeking; a second scroll area and automatic following mainly help people who are watching and reading at the same time.</p>
+        <h3>W3C WAI · Put important visuals into words</h3>
+        <p><a href="https://www.w3.org/WAI/perspective-videos/keyboard/">Keyboard Compatibility</a>, from a series already linked in your <a href="https://florian.geierstanger.org/blog/a11y-videos/">Accessibility Videos post</a>, pairs an Able Player transcript control with a visible link beneath the video to “Text Transcript with Description of Visuals”. That same-page destination has Audio and Visual columns. It preserves information such as a mouse falling and no longer working. For your narrower column, put a short visual description into the relevant scene rather than a second column. <a href="https://www.w3.org/WAI/media/av/transcripts/">WAI’s transcript guidance</a> also recommends a transcript or link right under the media and timestamps only when they help.</p>
+      </div>
+    </section>
+    <section id="site" aria-labelledby="site-title">
+      <div class="prose">
+        <p class="eyebrow">02 / Site fit</p>
+        <h2 id="site-title">Use the existing editorial grid</h2>
+        <p>On the live <a href="https://florian.geierstanger.org/tijuana/">Transgresiones / Überschreitungen page</a>, I measured a 960 px player and a 640 px prose column at a wide viewport. The <a href="https://florian.geierstanger.org/blog/talk-testing-devtools/">DevTools talk post</a> already uses the same wide-figure treatment with a locally authored still. A poster-first video can look like those figures, then hand readers back to the article’s usual measure.</p>
+        <dl class="decision">
+          <dt>Grid and spacing · <a href="../src/styles/grid.css">grid.css</a>, <a href="../src/styles/spacing.css">spacing.css</a></dt>
+          <dd>Place the poster/player on <code>widecontent</code> above 720 px and use the existing full-width figure treatment below it. Put the caption, watch link and transcript on <code>textcontent</code>. Start with the site’s 8 px figure gap, 16 px text spacing and 32 px section spacing.</dd>
+          <dt>Type and interaction · <a href="../src/styles/typography.css">typography.css</a>, <a href="../src/styles/button.css">button.css</a>, <a href="../src/styles/reset.css">reset.css</a></dt>
+          <dd>Reuse Rubik, medium-weight headings, underlined links, italic captions, existing button proportions and the offset focus outline. The poster needs a solid high-contrast play control because the background changes by video. The study’s teal is an annotation color; the component can use the site’s <a href="../src/styles/color.css">light/dark tokens</a>.</dd>
+          <dt>Existing media · <a href="../src/components/Video.astro">Video.astro</a></dt>
+          <dd>The current component resizes slotted YouTube/Vimeo iframes once they’re in the DOM. Add a poster-first YouTube component alongside it and use the same grid, so existing Vimeo callers keep working. <em>Tijuana</em> is a useful multilingual design case; the first component pilot should be a YouTube video you control, with a local poster and reviewed text.</dd>
+        </dl>
+      </div>
+    </section>
+    <section id="options" aria-labelledby="options-title">
+      <div class="prose">
+        <p class="eyebrow">03 / Integration options</p>
+        <h2 id="options-title">Pick the reading pattern by page type</h2>
+        <p>All four keep a clearly named transcript entry next to the video. The tradeoff is what the reader must do to reach the full text, and how closely that text is linked to playback.</p>
+      </div>
+      <div class="option-grid">
+        <article class="card">
+          <p class="eyebrow">A · Short clip in a longer article</p>
+          <h3>Disclosure below the poster</h3>
+          <div class="plate" aria-hidden="true"><div class="screen"><span>▶ &nbsp; Poster</span></div><div class="sheet">▸ Read transcript</div></div>
+          <p>Native <code>&lt;details&gt;</code>, with full text in the page HTML. Keeps the article flow compact and gives the reader one clear action. Collapsed content is less immediately scannable; verify browser Find and fragment behavior if those are key tasks. <strong>Default for embedded clips.</strong></p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">B · Talk or teaching page</p>
+          <h3>Open text on the same page</h3>
+          <div class="plate" aria-hidden="true"><div class="screen"><span>▶ &nbsp; Poster</span></div><div class="sheet"><u>Jump to transcript</u> ↓<br><strong>Transcript</strong><br>00:00 &nbsp; Introduction<br>02:14 &nbsp; An example</div></div>
+          <p>A visible jump link leads to normal headings and paragraphs. Best for browsing, copying, browser Find and links to scenes. Long transcripts can bury project context or credits: put them after the editorial body, keep the shortcut beside the player and add a “back to video” link. <strong>Default when the video is the main content.</strong></p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">C · Long film or multiple translations</p>
+          <h3>Dedicated transcript page</h3>
+          <div class="plate thumbs" aria-hidden="true"><div class="sheet"><strong>Film page</strong><br>▶ Poster<br><u>Transcript · English</u><br><u>Transcript · Spanish</u></div><div class="sheet"><strong>Transcript page</strong><br>00:00 &nbsp; Scene 1<br>05:30 &nbsp; Scene 2<br><u>Back to film</u></div></div>
+          <p>Link each available language directly beneath the player. Gives each edition a durable URL and keeps a long film page focused on its synopsis and credits. Costs a page transition and breaks the live relationship to playback. Use when scene headings or a same-page transcript are no longer enough.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">D · Frequent watch-and-read use</p>
+          <h3>Synchronized panel</h3>
+          <div class="plate thumbs" aria-hidden="true"><div class="screen"><span>▶ &nbsp; Player</span></div><div class="sheet"><strong>Transcript</strong><br>☐ Follow playback<p class="sample-cue">02:14 &nbsp; Current cue</p>02:28 &nbsp; Next cue</div></div>
+          <p>Useful for revisiting demonstrations. Within a 960 px span, a roughly 320 px panel plus gap takes about a third of the player’s width; DevTools labels and film subtitles get smaller. Stack at narrow widths, and keep a normal-flow reading version. Defer until a pilot shows a need for continuous following, rather than occasional timestamp jumps.</p>
+        </article>
+      </div>
+    </section>
+    <section id="prototype" aria-labelledby="prototype-title">
+      <div class="prose">
+        <p class="eyebrow">04 / Illustrated prototype</p>
+        <h2 id="prototype-title">Two ways to place Play</h2>
+        <p>Both prototypes use the same still so you can compare the controls. The transcript disclosures work; the play controls and transcript text are illustrative.</p>
+        <h3>Prototype 1 · Play label in the corner</h3>
+      </div>
+      <article class="demo" aria-labelledby="demo-title">
+        <div class="prose"><h3 id="demo-title">Testing accessibility with browser DevTools</h3></div>
+        <figure>
+          <div class="poster">
+            <img src="../src/assets/blog/2026-talk-testing-devtools.jpg" width="2032" height="1142" alt="Three slides: a leopard asks in German, ‘Do I really have to test manually?’, DevTools shows the Accessibility panel, and the final slide gives the talk title.">
+            <span class="play">▶ &nbsp; Play video</span>
+          </div>
+          <figcaption class="prose media-meta">Example: Video on YouTube</figcaption>
+        </figure>
+        <div class="prose">
+          <details>
+            <summary>Read transcript</summary>
+            <div class="scene" id="demo-einstieg">
+              <h4><time datetime="PT0S">00:00</time> Why test manually?</h4>
+              <p>Automated checks are a start. Trying a page for yourself shows how well it works in practice.</p>
+              <p class="scene-notes"><em>Slide:</em> A leopard asks, “Do I really have to test manually?”</p>
+            </div>
+            <div class="scene" id="demo-accessibility-bereich">
+              <h4><time datetime="PT2M14S">02:14</time> The Accessibility panel</h4>
+              <p>In DevTools, we check an element’s name and role.</p>
+              <p class="scene-notes"><em>On screen:</em> The name and role appear in the Accessibility panel.</p>
+            </div>
+          </details>
+        </div>
+      </article>
+      <div class="prose">
+        <h3 id="centered-prototype-title">Prototype 2 · Centered Play</h3>
+        <p>The familiar play triangle is the only element on the still. The caption and transcript sit beneath the image in the normal reading column, without a panel, toolbar or scroll box.</p>
+      </div>
+      <article class="demo-minimal" aria-labelledby="centered-prototype-title">
+        <figure>
+          <div class="poster">
+            <img src="../src/assets/blog/2026-talk-testing-devtools.jpg" width="2032" height="1142" alt="Three slides: a leopard asks in German, ‘Do I really have to test manually?’, DevTools shows the Accessibility panel, and the final slide gives the talk title.">
+            <span class="play-centered" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 20 20" focusable="false"><path fill="currentColor" d="M5 2.5 17 10 5 17.5Z"/></svg>
+            </span>
+          </div>
+          <figcaption class="prose media-meta">Testing accessibility with browser DevTools</figcaption>
+        </figure>
+        <div class="prose">
+          <details>
+            <summary>Read transcript</summary>
+            <p>Automated checks are a start. Trying a page for yourself shows how well it works in practice.</p>
+            <p class="scene-notes"><em>Slide:</em> A leopard asks, “Do I really have to test manually?”</p>
+            <p>In DevTools, we open the Accessibility panel. It shows the computed name and role of the selected element.</p>
+          </details>
+        </div>
+      </article>
+      <div class="prose note">
+        <p><strong>Pick Prototype 2 for short clips.</strong> Keep paragraphs, italic visual notes and no timestamps unless they help someone find a moment. For longer recordings, bring back scene headings and sparse timestamps. In the real component, give the icon button a video-specific accessible name and keep the direct YouTube link below the image.</p>
+      </div>
+    </section>
+    <section id="players" aria-labelledby="players-title">
+      <div class="prose">
+        <p class="eyebrow">05 / Player comparison</p>
+        <h2 id="players-title">Able Player can play a YouTube-hosted video</h2>
+        <p>Hosting and controls are separate decisions. With <code>data-youtube-id</code>, Able Player adds its own controls around a YouTube embed. YouTube still serves the video, and the uploader still has to allow embedding. Able Player can generate its synchronized transcript from local WebVTT files; it can toggle captions hosted on YouTube but can’t use their text to generate that transcript or power caption search.</p>
+        <p><strong>Browser check:</strong> The <a href="https://ableplayer.github.io/ableplayer/demos/youtube4.html">external transcript demo</a> contained a YouTube iframe, Able Player controls and an on-page transcript populated from local timed text. The <a href="https://ableplayer.github.io/ableplayer/demos/youtube1.html">YouTube-captions-only demo</a> exposed captions but no generated transcript. In the <a href="https://ableplayer.github.io/ableplayer/demos/youtube7.html">local poster demo</a>, the play button appeared over the still, but YouTube iframes were already present before I pressed Play. A local poster and click-to-load are separate features.</p>
+      </div>
+      <div class="option-grid">
+        <article class="card">
+          <h3>YouTube player, loaded on click</h3>
+          <p><strong>Advantages:</strong> Familiar controls, YouTube-managed streaming and captions, and a small amount of site code. A local poster and plain HTML transcript can carry the site’s visual identity. Add the IFrame API later for occasional timestamp jumps.</p>
+          <p><strong>Tradeoffs:</strong> YouTube owns the controls and their appearance. The transcript is maintained separately; synchronized highlighting, following and search would be site features. Ads or recommendations may appear, and an unavailable or non-embeddable video needs a direct watch link.</p>
+        </article>
+        <article class="card">
+          <h3>Able Player, video hosted on YouTube</h3>
+          <p><strong>Advantages:</strong> Keep YouTube hosting and add keyboard-operable playback controls, an interactive transcript, chapters and richer caption preferences with local tracks. The transcript can sit in an external container rather than a pop-up. An alternate described cut can also be hosted on YouTube.</p>
+          <p><strong>Tradeoffs:</strong> More controls, scripts and styling to maintain and test. Local WebVTT adds a publishing step; export from the same reviewed source you upload to YouTube. YouTube’s network and embed restrictions still apply. Defer initialization explicitly if avoiding requests before Play is a requirement.</p>
+        </article>
+      </div>
+      <div class="prose">
+        <p><strong>Third option: Able Player with self-hosted media.</strong> Use this when you need the richer player without the YouTube embed. It gives you control over video and timed text; you take on bandwidth, encoding and playback delivery. The plain HTML transcript can stay the same if you switch players.</p>
+        <p><strong>Recommendation:</strong> Start with the click-to-load YouTube player and a readable transcript. Pilot Able Player on one instructional video if people regularly need to follow the playhead, search captions or customize how they’re displayed. Test keyboard and screen-reader operation, mobile playback and network behavior on that exact setup.</p>
+        <p>Sources: <a href="https://github.com/ableplayer/ableplayer#youtube-support">Able Player’s YouTube support and limitations</a>, <a href="https://support.google.com/youtube/answer/171780?hl=en">YouTube’s embedding and privacy-enhanced mode guidance</a>, and the <a href="https://developers.google.com/youtube/terms/required-minimum-functionality?hl=en#overlays-and-frames">embedded-player requirements</a>. Keep the centered design on the placeholder and remove it when the iframe mounts; privacy-enhanced mode still connects to YouTube.</p>
+      </div>
+    </section>
+    <section id="build" aria-labelledby="build-title">
+      <div class="prose">
+        <p class="eyebrow">06 / Build brief</p>
+        <h2 id="build-title">Keep playback and transcript independent</h2>
+        <h3>Component and content</h3>
+        <p>In Astro, render the figure and transcript at build time. Accept an explicit instance ID, YouTube ID, title, local poster asset (and alt text when meaningful), spoken language, optional duration and one or more transcripts. Give each transcript a language code, a visible language label and structured content: scene ID and heading, optional start time in seconds, and blocks for speech, meaningful sound and essential visuals. Render text or trusted local MDX; don’t request a transcript from the player. Let the page select disclosure or inline mode and use a URL for separately published transcripts.</p>
+        <p>For one transcript, show the language beside its entry. With several, give readers ordinary links to each HTML version or section, with <code>lang</code> on the text and <code>hreflang</code> on links to translated pages. Label translations and captions independently. A timestamped descriptive transcript supports reading and navigation; the video still needs accurate captions and, when applicable, audio description.</p>
+        <h3>Playback states</h3>
+        <ol class="state-list">
+          <li><strong>Before playback:</strong> render an Astro-optimized local poster with reserved dimensions, a play affordance and a direct “Watch on YouTube” link. With scripts off, the watch link and transcript still work. Opening the transcript or following a scene link makes no player request.</li>
+          <li><strong>On explicit Play:</strong> mount the player in the same space; give the iframe a video-specific title and move focus predictably to the player when its trigger is replaced. If autoplay is denied, let the person press Play in the iframe. If loading fails, restore the trigger or keep a visible direct watch link, and leave the transcript as it was.</li>
+          <li><strong>Timestamp enhancement:</strong> start with readable timestamps and stable scene links. If in-page seeking is valuable, add a clearly named “Jump to 02:14” button once the player is ready. Keep focus on the cue, preserve paused/playing state and don’t move the page or start playback just because someone reads a cue. Use the <a href="https://developers.google.com/youtube/iframe_api_reference#seekTo">YouTube IFrame Player API</a> for seeking; test keyframe rounding and player state on the actual embed. Defer playback highlighting; if added, make follow-scroll opt-in and avoid announcing every cue.</li>
+        </ol>
+        <h3>What “Lite” means here</h3>
+        <p><a href="https://github.com/paulirish/lite-youtube-embed#custom-poster-image">Paul Irish’s lite-youtube-embed</a> supports a custom poster and optional player API access. Its <a href="https://github.com/paulirish/lite-youtube-embed/blob/master/src/lite-yt-embed.js">upstream source inspected</a> also warms external connections on hover/focus and has an early iframe preparation path on mobile Safari. If the goal is zero YouTube requests until Play, use the poster-to-iframe pattern with a small local wrapper, or only initialize a tested package version behind that action. Verify that first-click playback, focus and graceful fallback work on iOS; a second press on the native player may be necessary.</p>
+        <h3>Pilot acceptance</h3>
+        <ul>
+          <li><strong>Before pressing Play:</strong> confirm in Network that initial load, hover, keyboard focus and reading the transcript make no YouTube or Google media requests. Repeat on iOS Safari with the chosen implementation.</li>
+          <li><strong>Keyboard and screen reader:</strong> reach the named play control, direct watch link, disclosure and scene links in order. Check expanded state, focus on success or failure and separately named controls with two videos on one page.</li>
+          <li><strong>Reading:</strong> test at 320 CSS px, with enlarged text, in light/dark and forced colors, and without JavaScript. Check that text reflows, headings are useful, and an inline transcript is easy to find and link to.</li>
+          <li><strong>Editorial:</strong> have someone read without video and identify any missing spoken or visual information. Check that language labels match the transcript and captions. For documentaries, cover meaningful on-screen names, titles, actions and changes in setting.</li>
+          <li><strong>Failure:</strong> block YouTube, use an unavailable embed and throttle the connection. The poster or fallback, direct watch link and transcript remain usable, without layout jumps or lost text.</li>
+        </ul>
+        <div class="note"><p><strong>First ship:</strong> local poster, click-to-load playback, a persistent YouTube fallback and an HTML transcript below the player. Support collapsed and open placement from the same content. Add seeking when the pilot shows that readers use timestamps to revisit parts of the video.</p></div>
+        <p><a href="video-transcript-ux.html">Continue to UX flows and accessibility scenarios →</a></p>
+        <p><a href="video-transcript-performance.html">Compare embed performance →</a></p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="prose"><p class="eyebrow">Florian Geierstanger · Video component design study</p></div></footer>
+</body>
+</html>

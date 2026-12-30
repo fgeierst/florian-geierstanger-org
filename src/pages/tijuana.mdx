@@ -5,22 +5,21 @@ lang: "de"
 ---
 
 import Credits from "../components/Credits.astro";
-import Video from "../components/Video.astro";
+import VideoEmbed from "../components/VideoEmbed.astro";
+import poster from "../assets/projekte/tijuana-vimeo.jpg";
+import englishSubtitles from "../assets/projekte/transgresiones.en.vtt?raw";
 
-<figure class="layout-grid">
-  <Video>
-    <iframe
-      src="https://player.vimeo.com/video/10057906?title=0&byline=0&portrait=0"
-      width="800"
-      height="450"
-      title="Video: Transgresiones / Überschreitungen (Vimeo)"
-      style="border: 0"
-      webkitallowfullscreen
-      mozallowfullscreen
-      allowfullscreen
-    ></iframe>
-  </Video>
-</figure>
+<VideoEmbed
+  id="transgresiones-video"
+  provider="vimeo"
+  videoId="10057906"
+  title="Transgresiones / Überschreitungen"
+  poster={poster}
+  lang="de"
+  transcriptLang="en"
+  transcriptLabel="englische Untertitel"
+  transcriptVtt={englishSubtitles}
+/>
 
 Der Vorhang hebt sich, die Grenzen fallen: eine Stadt zwischen dritter und erster Welt. Ein Stück für zwei Fotografen, drei bildende Künstler und vier Schriftsteller, interpretiert von zwei Europäern. Ein Gärtner baut einen japanischen Zen-Garten aus Hitachi-Fernsehern. Eine junge Frau fotografiert den Weltraum in einer Lagerhalle. Eine Schriftstellergruppe verkauft Gedichte in einem Imbissstand und ein Literaturprofessor spricht mit den Raben. Der Grenzraum ist geöffnet, der Vorhang fällt.
 

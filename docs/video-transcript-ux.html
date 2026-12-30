@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Video and transcript — UX flows</title>
+  <style>
+    @font-face { font-family: Rubik; src: url('../public/assets/Rubik.woff2') format('woff2'); font-weight: 300 900; font-display: swap; }
+    :root {
+      color-scheme: light dark;
+      --paper: #fcfcfd;
+      --ink: #282c34;
+      --accent: #135e52;
+      --rule: color-mix(in srgb, var(--ink) 25%, var(--paper));
+      --panel: color-mix(in srgb, var(--ink) 5%, var(--paper));
+      --wash: color-mix(in srgb, var(--accent) 9%, var(--paper));
+      --text: 640px;
+      --wide: 960px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root { --paper: #282c34; --ink: #fcfcfd; --accent: #9be3d1; }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font: clamp(1rem, .5rem + 1vw, 1.15rem)/1.55 Rubik, system-ui, sans-serif; background: var(--paper); color: var(--ink); overflow-wrap: anywhere; }
+    header, main, footer { max-width: calc(var(--wide) + 2rem); margin-inline: auto; padding-inline: 1rem; }
+    header { padding-block: clamp(2rem, 7vw, 5rem) 2rem; }
+    footer { padding-block: 2rem 4rem; }
+    section { padding-block: 2rem; border-block-start: 1px solid var(--rule); }
+    .prose { max-width: var(--text); margin-inline: auto; }
+    h1, h2, h3 { font-weight: 500; line-height: 1.23; text-wrap: balance; }
+    h1 { font-size: clamp(2.1rem, 7vw, 4.3rem); margin: .65rem 0 1rem; letter-spacing: -.035em; }
+    h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin: .35rem 0 1rem; }
+    h3 { font-size: 1.15em; margin-block: 1.5rem .75rem; }
+    p, ul, ol, dl { margin-block: .75rem; }
+    li + li { margin-block-start: .45rem; }
+    a { color: inherit; text-underline-offset: .16em; }
+    :focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    code, kbd { font-size: .9em; }
+    nav ul { display: flex; flex-wrap: wrap; gap: .2rem 1.15rem; padding: 0; list-style: none; }
+    nav li + li { margin: 0; }
+    nav a { display: inline-block; padding-block: .3rem; }
+    .research-nav { border-block-end: 1px solid var(--rule); margin-block-end: 1.5rem; }
+    .research-nav [aria-current="page"] { display: inline-block; padding-block: .3rem; font-weight: 600; border-block-end: 2px solid currentColor; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
+    .intro { font-size: 1.16em; }
+    .note { padding: .35rem 1rem; border-inline-start: .25rem solid var(--accent); background: var(--wash); }
+    figure { margin: 1.5rem 0; }
+    figcaption { max-width: var(--text); margin: 0 auto .7rem; font-size: .9em; }
+    .frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(.65rem, 2vw, 1rem); padding: 0; }
+    .frame { margin: 0; padding: .9rem; border: 1px solid var(--rule); border-radius: .5rem; background: var(--panel); font-size: .9em; }
+    .frame::marker { content: none; }
+    .frame p { margin-block: .45rem 0; }
+    .frame .eyebrow { margin-block: 0 .55rem; }
+    .frame-title { display: block; font-size: 1.12em; }
+    .mock, .view { padding: .55rem .65rem; border: 1px solid var(--rule); background: var(--paper); }
+    .mock { margin-block-start: .55rem; }
+    .mock > :first-child, .view > :first-child { margin-block-start: 0; }
+    .mock + .mock { margin-block-start: .3rem; }
+    .poster { min-block-size: 5rem; display: grid; place-items: center; text-align: center; }
+    .control { display: inline-block; padding: .18rem .38rem; border: 1px solid currentColor; border-radius: .25rem; }
+    .focused { outline: 2px solid currentColor; outline-offset: 2px; }
+    .view { border: 2px dashed currentColor; }
+    .view p { margin-block-start: .55rem; padding-block-start: .35rem; border-block-start: 1px solid var(--rule); }
+    .tag { display: inline-block; min-inline-size: 1.5em; margin-inline-end: .35em; border: 1px solid currentColor; border-radius: .25rem; background: var(--wash); text-align: center; font-weight: 600; }
+    .checks dt { margin-block-start: .9rem; font-weight: 500; }
+    .checks dd { margin: .25rem 0 0; }
+    @media (max-width: 46rem) { .frames { grid-template-columns: minmax(0, 1fr); } }
+    @media print {
+      :root { color-scheme: light; --paper: white; --ink: #282c34; --accent: #135e52; }
+      header, footer { padding-block: 1rem; }
+      figcaption { break-after: avoid; }
+      .frame { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="prose">
+      <nav class="research-nav" aria-label="Research pages">
+        <ul>
+          <li><a href="video-transcript-design.html">Design study</a></li>
+          <li><span aria-current="page">UX flows</span></li>
+          <li><a href="video-transcript-performance.html">Performance</a></li>
+          <li><a href="video-transcript-recommendation.html">Recommendation</a></li>
+        </ul>
+      </nav>
+      <p class="eyebrow">Design study · florian.geierstanger.org · 30 December 2026</p>
+      <h1>Video and transcript: UX flows</h1>
+      <p class="intro">Give people a choice at the poster: watch here, watch on YouTube, or read the transcript. Each path should stay available when another is interrupted.</p>
+      <nav aria-label="On this page">
+        <ul>
+          <li><a href="#paths">Watch or read</a></li>
+          <li><a href="#recovery">Playback recovery</a></li>
+          <li><a href="#screen-reader">Screen reader</a></li>
+          <li><a href="#keyboard">Keyboard only</a></li>
+          <li><a href="#magnifier">Screen magnifier</a></li>
+          <li><a href="#voice">Voice control</a></li>
+          <li><a href="#validate">Validation plan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section id="paths">
+      <div class="prose">
+        <p class="eyebrow">01 / Default pathways</p>
+        <h2>Choose before the player loads</h2>
+        <p>The <a href="video-transcript-design.html#research">companion study’s browser observations</a> show two useful precedents: Practical Accessibility keeps its written lesson separate from Vimeo’s controls, and Deque’s Able Player demo lets someone select a cue while paused. The <a href="https://www.w3.org/WAI/perspective-videos/keyboard/">W3C WAI Keyboard Compatibility page</a> provides a descriptive transcript link beside its video. Here, the proposal is to use the article’s own HTML for reading and defer player controls until requested. The storyboards describe expected behavior; they are static illustrations, and these flows have not been tested with participants or assistive technology.</p>
+      </div>
+      <figure>
+        <figcaption><strong>One starting point, two on-page paths.</strong> Example: <cite>Testing accessibility with browser DevTools</cite>.</figcaption>
+        <ul class="frames" role="list">
+          <li class="frame">
+            <p class="eyebrow">Start</p>
+            <strong class="frame-title">Local poster</strong>
+            <div class="mock poster"><span class="control">Play video</span></div>
+            <div class="mock"><u>Watch on YouTube</u><p>Read transcript · English</p></div>
+            <p>The nearby text identifies YouTube. Loading the page, hovering, focusing or reading should make no YouTube request.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Watch path</p>
+            <strong class="frame-title">Play in place</strong>
+            <div class="mock poster">YouTube player</div>
+            <div class="mock">Play / Pause · Captions · Full screen</div>
+            <p>Activate “Play video” to load the embed in the reserved poster space. Use the player’s controls; leave the watch link and transcript entry below.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Read path</p>
+            <strong class="frame-title">Read in the article</strong>
+            <div class="mock"><strong>Transcript · English</strong><p>02:14 · The Accessibility panel</p><p><em>On screen:</em> DevTools shows the selected element’s name and role.</p></div>
+            <p>Open “Read transcript” for a short clip, or use “Jump to transcript” when the full text is already open. Reading or sharing a scene link does not load the video.</p>
+          </li>
+        </ul>
+      </figure>
+      <div class="prose">
+        <dl class="checks">
+          <dt>Short clip or long lesson?</dt>
+          <dd>A native <a href="https://html.spec.whatwg.org/multipage/interactive-elements.html#the-details-element"><code>&lt;details&gt;</code> disclosure</a> keeps a short clip compact. An open transcript makes scene headings, browser Find and direct links easier to use on a teaching page. Use stable IDs for shareable scenes; verify Find and direct fragment navigation into collapsed text across target browsers. Keep any important shareable scene in the open version if the collapsed route is unreliable. Add “Back to video” near the transcript end.</dd>
+          <dt>What can a reader learn without watching?</dt>
+          <dd>Use meaningful scene headings, speech, relevant sounds and visual details that the audio omits. Place notes next to the relevant passage. Label the transcript and any translations visibly and mark their language in HTML. The <a href="https://www.w3.org/WAI/media/av/transcripts/">WAI transcript guidance</a> describes this reading alternative. For prerecorded synchronized media, check <a href="https://www.w3.org/TR/WCAG22/#time-based-media">WCAG’s separate captions and audio description requirements</a>; an HTML transcript does not replace captions or applicable Level AA audio description.</dd>
+          <dt>When should a timestamp operate the player?</dt>
+          <dd>Ship readable times and ordinary scene links first. If seeking helps people revisit scenes, add a separate button such as “Jump to 02:14” when the API reports a state where seeking can preserve play or pause. Keep focus and page position on that cue. YouTube documents that <a href="https://developers.google.com/youtube/iframe_api_reference#seekTo"><code>seekTo()</code> can start playback from a cued state</a>; leave the time as text in unsupported states and verify keyframe rounding and actual playback state. Keep follow-scroll off in the pilot.</dd>
+        </dl>
+      </div>
+    </section>
+
+    <section id="recovery">
+      <div class="prose">
+        <p class="eyebrow">02 / Playback recovery</p>
+        <h2>Keep the next action close to the poster</h2>
+        <p>Keep the direct watch link and transcript entry in the same place before, during and after player load. The link tries the YouTube watch page; it still depends on network access, availability and permissions. The transcript stays local.</p>
+      </div>
+      <figure>
+        <figcaption><strong>Three interruptions, three recovery paths.</strong> The embedded player and the article have separate states.</figcaption>
+        <ul class="frames" role="list">
+          <li class="frame">
+            <p class="eyebrow">Player ready · playback blocked</p>
+            <strong class="frame-title">Play inside the frame</strong>
+            <div class="mock poster"><span class="control">Play</span></div>
+            <p>If the browser refuses scripted playback, offer the player’s own Play control. The player can be ready without playing.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Embed blocked · unavailable · stalled</p>
+            <strong class="frame-title">Use the nearby fallback</strong>
+            <div class="mock">“The video couldn’t load here.”<p><u>Watch on YouTube</u></p><p>Read transcript · English</p></div>
+            <p>Show a visible failure message when known; use “Still loading? Try watching on YouTube” if readiness is uncertain. Offer “Retry video” only for a retryable error.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">JavaScript off or initialization fails</p>
+            <strong class="frame-title">Read or follow the link</strong>
+            <div class="mock poster">Local poster</div>
+            <div class="mock"><u>Watch on YouTube</u><p>Read transcript · English</p></div>
+            <p>Render the link and transcript in the initial HTML. Add in-page Play only when its handler is available. Native disclosure and inline links still work; the watch link navigates even if YouTube itself needs scripts for playback.</p>
+          </li>
+        </ul>
+      </figure>
+      <div class="prose note">
+        <p><strong>Focus and status:</strong> While loading, keep the current focus target stable. If a focused trigger is replaced on success, hand focus to the titled player and verify that users can reach its controls. If a focused player or trigger is removed after failure, send focus to the restored trigger or adjacent watch link. If the person has already moved on, leave focus where it is. Keep an open transcript open and announce a brief loading or failure update once, without interrupting reading. The <a href="https://developers.google.com/youtube/iframe_api_reference#Events">YouTube API events</a> can distinguish reported errors and autoplay denial when the API is running; a blocked frame or script may never report either. Test that case separately and apply <a href="https://www.w3.org/TR/WCAG22/#status-messages">WCAG 4.1.3 Status Messages</a> to the site’s updates.</p>
+      </div>
+    </section>
+
+    <section id="screen-reader">
+      <div class="prose">
+        <p class="eyebrow">03 / Screen reader</p>
+        <h2>Find a scene and read its visual information</h2>
+        <p><strong>Task:</strong> Find out what the Accessibility panel displays without loading the video. This scenario exercises document reading and control navigation; people may use either or both.</p>
+      </div>
+      <figure>
+        <figcaption><strong>Reading route.</strong> These are examples of semantic information; exact announcements vary by browser and screen reader.</figcaption>
+        <ol class="frames" role="list">
+          <li class="frame">
+            <p class="eyebrow">Step 1 · Find</p>
+            <strong class="frame-title">Navigate by heading</strong>
+            <div class="mock">Heading: Testing accessibility with browser DevTools</div>
+            <p>On an open lesson, find the transcript heading directly. On a short clip, read on to its transcript disclosure.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Step 2 · Open</p>
+            <strong class="frame-title">Hear the disclosure state</strong>
+            <div class="mock">Read transcript · collapsed</div>
+            <div class="mock">Read transcript · expanded</div>
+            <p>Activate the summary. Stay at its control; continue forward in reading order to the text.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Step 3 · Read</p>
+            <strong class="frame-title">Get to the scene</strong>
+            <div class="mock">Heading: The Accessibility panel<p><em>On screen:</em> The selected element’s name and role appear.</p></div>
+            <p>Read the scene as ordinary paragraphs. The viewer does not need to enter the player frame or tab through every timestamp.</p>
+          </li>
+        </ol>
+      </figure>
+      <div class="prose">
+        <p><strong>Expected:</strong> The reading cursor can move through headings, speech and visual notes independently of keyboard focus on controls. Native disclosure exposes its state; the transcript is outside the iframe. A caption for the figure provides context, and the embedded frame, if loaded, has a video-specific title. Keep the timestamp text separate from any optional seek button; avoid announcing each playback cue.</p>
+        <p><strong>Failure to look for:</strong> “Button” without a name, an expansion with no discernible state, focus sent into the player when opening text, or headings flattened into a single focusable block. Review <a href="https://www.w3.org/TR/WCAG22/#info-and-relationships">WCAG 1.3.1 Info and Relationships</a> and <a href="https://www.w3.org/TR/WCAG22/#name-role-value">4.1.2 Name, Role, Value</a>. <strong>Platform example:</strong> use <kbd>H</kbd> to advance to the next heading in <a href="https://download.nvaccess.org/documentation/userGuide.html#BrowseMode">NVDA browse mode</a>; let participants use their own navigation commands.</p>
+      </div>
+    </section>
+
+    <section id="keyboard">
+      <div class="prose">
+        <p class="eyebrow">04 / Keyboard only</p>
+        <h2>Play, turn on captions, then leave the player</h2>
+        <p><strong>Task:</strong> Start the clip, enable captions, pause, and reach the transcript without a pointer. Repeat in reverse from the transcript to verify the route back.</p>
+      </div>
+      <figure>
+        <figcaption><strong>Focus route.</strong> The double border marks the focus target at each illustrated step; intermediate player controls may also have Tab stops.</figcaption>
+        <ol class="frames" role="list">
+          <li class="frame">
+            <p class="eyebrow">Step 1 · Enter</p>
+            <strong class="frame-title">Activate site Play</strong>
+            <div class="mock poster"><span class="control focused">Play video</span></div>
+            <p>Tab to the button. Activate with <kbd>Enter</kbd> or <kbd>Space</kbd>. If it is replaced while focused, land in the titled player.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Step 2 · Operate</p>
+            <strong class="frame-title">Find player controls</strong>
+            <div class="mock">YouTube player<p>Pause · <span class="control focused">Captions</span></p></div>
+            <p>Reach Play if needed, then Captions and Pause. Observe a visible focus outline and a discernible captions state.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Step 3 · Exit</p>
+            <strong class="frame-title">Resume page navigation</strong>
+            <div class="mock"><u>Watch on YouTube</u><p><span class="control focused">Read transcript</span></p></div>
+            <p>Tab out to the watch link, then reach the transcript. <kbd>Shift</kbd> + <kbd>Tab</kbd> should work in reverse.</p>
+          </li>
+        </ol>
+      </figure>
+      <div class="prose">
+        <p><strong>Expected:</strong> DOM order follows the page layout: poster action or player, watch link, transcript entry, then any controls in the open transcript. Paragraphs are read or scrolled normally, outside the Tab sequence. “Back to video” returns to a visible video heading, with the next Tab at the video action. Make focus visible over the poster and free of sticky overlays. Use native buttons for actions and links for navigation.</p>
+        <p><strong>Failure to look for:</strong> Focus goes to the page top when Play is replaced, disappears behind a control, or cycles inside the iframe. If the player cannot be operated and exited in the pilot, treat it as a release blocker for the embed and revise the integration. Check <a href="https://www.w3.org/TR/WCAG22/#keyboard-accessible">WCAG 2.1 Keyboard Accessible</a>, <a href="https://www.w3.org/TR/WCAG22/#focus-order">2.4.3 Focus Order</a>, <a href="https://www.w3.org/TR/WCAG22/#focus-visible">2.4.7 Focus Visible</a> and <a href="https://www.w3.org/TR/WCAG22/#focus-not-obscured-minimum">2.4.11 Focus Not Obscured</a>.</p>
+      </div>
+    </section>
+
+    <section id="magnifier">
+      <div class="prose">
+        <p class="eyebrow">05 / ZoomText and screen magnifiers</p>
+        <h2>Keep your place when only part of the screen is visible</h2>
+        <p><strong>Task:</strong> Pause at a slide, look up the matching transcript passage, and return to the paused video. <a href="https://www.w3.org/WAI/WCAG22/Understanding/reflow.html">Browser page zoom</a> can narrow the effective CSS viewport and trigger reflow. A screen magnifier such as <a href="https://support.freedomscientific.com/support/zoomtextdocumentation/zoomtextguides">Freedom Scientific ZoomText</a> can enlarge a portion of the rendered desktop while the browser retains a wide layout. Test each separately and in combination.</p>
+      </div>
+      <figure>
+        <figcaption><strong>Switch between controls and text.</strong> The dashed border depicts the visible magnified area. ZoomText Full mode shows a portion of the desktop; Docked mode shows magnified and unmagnified views of the same desktop.</figcaption>
+        <ol class="frames" role="list">
+          <li class="frame">
+            <p class="eyebrow">Step 1 · Pause in Full mode</p>
+            <strong class="frame-title">Locate the controls</strong>
+            <div class="mock view"><span class="control focused">Pause</span><p>02:14</p></div>
+            <p>The transcript may be outside the magnified view even on a wide page. Pause before moving down.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Step 2 · Read in Docked mode</p>
+            <strong class="frame-title">Reorient at a heading</strong>
+            <div class="mock"><small>Normal view: paused video above the transcript</small></div>
+            <div class="mock view"><strong>The Accessibility panel</strong><p>Magnified view: scene text</p></div>
+            <p>The overview may show the video while the magnified area shows the text. The two views do not create separate keyboard focus positions.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Step 3 · Return by choice</p>
+            <strong class="frame-title">Go back to the paused video</strong>
+            <div class="mock view"><span class="control focused">Back to video</span></div>
+            <p>Use a labelled return link. The video remains paused until the person chooses Play again.</p>
+          </li>
+        </ol>
+      </figure>
+      <div class="prose">
+        <p><strong>Expected:</strong> Keep the control and its label together with a strong outline. Preserve scroll position and the open transcript if playback fails after the reader has moved away. Avoid a side-by-side player and text panel in the pilot: a magnified user may see only one side, then lose their reading place as focus or the pointer moves and tracking pans the viewport. Give both the transcript and video visible headings and clear links for return, without trapping text in a separate scrolling pane.</p>
+        <p><strong>Failure to look for:</strong> The pointer pulls the magnified viewport away from keyboard focus; the transcript starts beyond the visible region without an obvious cue; a sticky player or automatic cue scrolling obscures the reading line. With actual screen magnification, record reorientation, panning and where focus tracking lands. In the separate browser check, use 400% on a 1280 CSS px-wide viewport at 100% (or test directly at 320 CSS px) and test text enlargement to 200%. Text and site controls should wrap without clipping or two-directional scrolling; inspect the embedded player’s controls separately. See <a href="https://www.w3.org/TR/WCAG22/#resize-text">WCAG 1.4.4 Resize Text</a> and <a href="https://www.w3.org/TR/WCAG22/#reflow">1.4.10 Reflow</a>.</p>
+      </div>
+    </section>
+
+    <section id="voice">
+      <div class="prose">
+        <p class="eyebrow">06 / Voice control</p>
+        <h2>Say the label you can see</h2>
+        <p><strong>Task:</strong> Start the right clip on a two-video page, then open its transcript when the embed is blocked. Use speech without needing to point or drag.</p>
+      </div>
+      <figure>
+        <figcaption><strong>Named targets and command recovery.</strong> Utterances and overlay numbers are examples, not browser shortcuts or instructions for every platform.</figcaption>
+        <ol class="frames" role="list">
+          <li class="frame">
+            <p class="eyebrow">Step 1 · Match</p>
+            <strong class="frame-title">Name the clip</strong>
+            <div class="mock"><span class="control">Play video: DevTools talk</span></div>
+            <p>macOS Voice Control example: “Click Play video: DevTools talk.” The short title distinguishes this button from another clip’s Play action.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Step 2 · Recover</p>
+            <strong class="frame-title">Try the platform overlay</strong>
+            <div class="mock"><span class="tag">7</span>Read transcript: DevTools talk</div>
+            <p>Windows 11 Voice Access example: “Show numbers,” then “Click seven” if that is the number shown beside the intended transcript.</p>
+          </li>
+          <li class="frame">
+            <p class="eyebrow">Step 3 · Confirm</p>
+            <strong class="frame-title">Read the matching text</strong>
+            <div class="mock"><strong>Transcript · DevTools talk</strong><p>Why test manually?</p></div>
+            <p>The disclosure visibly expands in place. The external watch link remains available with the clip title alongside it.</p>
+          </li>
+        </ol>
+      </figure>
+      <div class="prose">
+        <p><strong>Expected:</strong> For a single clip, use short visible labels such as “Play video” and “Read transcript”; for multiple clips, add meaningful titles to repeated controls where needed. Include the full visible wording, in the same order and preferably at the start of the accessible name. A visible label beside the centered play triangle is a candidate to test against the icon-only proposal; it uses a little more poster space and gives people a phrase to say. Keep touch and pointer targets generous and spaced as well.</p>
+        <p><strong>Failure to look for:</strong> The person says what they see but an unrelated <code>aria-label</code> overrides those words, two identical controls compete, or a hover-only target never appears in an overlay. Test that the site’s targets work by name and by overlay, and test Play, Pause and Captions inside the real third-party frame separately. If an item inside the player is absent from the numbers overlay, a platform grid may help as a recovery path. See <a href="https://www.w3.org/TR/WCAG22/#label-in-name">WCAG 2.5.3 Label in Name</a>, <a href="https://support.apple.com/guide/mac-help/use-voice-control-commands-mh40719/mac">Apple’s macOS Voice Control guide</a> and <a href="https://support.microsoft.com/en-us/accessibility/windows/voice-access/use-voice-to-interact-with-items-on-the-screen">Microsoft’s Windows Voice Access guide</a>.</p>
+      </div>
+    </section>
+
+    <section id="validate">
+      <div class="prose">
+        <p class="eyebrow">07 / Research and validation plan</p>
+        <h2>Test the tasks on a working pilot</h2>
+        <p><strong>Hypotheses:</strong> An adjacent transcript entry makes reading discoverable with the player closed. Open text makes a long lesson easier to scan and link. A visible Play label makes the poster easier to operate by speech. Occasional explicit seeks may be enough to revisit a scene. Use the following checks to decide whether those choices hold up.</p>
+        <h3>Prepare the fixtures and technical checks</h3>
+        <ol>
+          <li>Build one short clip with disclosure, one longer teaching video with an open descriptive transcript, and a page with two video instances. Prepare a known scene and a question about an essential visual. Verify captions and the transcript against the actual source, including language and meaningful sound.</li>
+          <li>Use Network with cache disabled and a fresh page to check no YouTube or Google media requests on initial load, hover, focus, opening/reading the transcript, or following a scene link. After explicit Play, test slow loading, blocked iframe/API requests, non-embeddable or unavailable video, and an autoplay-denied browser. Reload with JavaScript disabled and test watch links, disclosures, scene links and Back to video where present.</li>
+          <li>Run keyboard forward and backward, check large text, narrow layouts, light/dark and Windows forced colors, and inspect names and statuses in the accessibility tree. Record where focus lands at each trigger replacement, including a failure that arrives after you’ve moved into the transcript. Repeat on iOS Safari for playback and fallback. If piloting seek, test playing, paused and cued states and record actual time, focus, scroll and playback before and after activation.</li>
+        </ol>
+        <h3>Run a small task-based study</h3>
+        <p>Invite people who regularly use the relevant input or reading methods. Include people who use captions or read transcripts as their primary route, as well as people who commonly combine tools. Use their everyday settings where possible. Build the technical matrix around NVDA with Firefox and VoiceOver with Safari, keyboard-only on desktop, Windows ZoomText Full and Docked with an independent browser-zoom check, and macOS Voice Control with Safari plus Windows Voice Access with Edge. Record exact versions, zoom and tracking settings, and supported languages. A small formative round reveals barriers; it cannot establish conformance or cover every combination. See <a href="https://www.w3.org/WAI/test-evaluate/involving-users/">WAI’s guidance on involving users in evaluation</a>.</p>
+        <ol>
+          <li><strong>Read first:</strong> “Find what the Accessibility panel shows without starting the video.” Note the first action, whether the entry is discovered, whether the scene is found, and whether the answer includes the essential visual detail. Compare open and disclosed text with comparable content; vary the order to reduce learning effects.</li>
+          <li><strong>Watch, pause and return:</strong> “Start the requested clip, turn on captions, pause at the example, find it in the transcript and return to the video.” Log the route back, wrong-target activations, focus losses, repeated commands, labels used, panning or place loss, and whether the clip stays paused. Compare the icon and labelled Play affordances without coaching the command.</li>
+          <li><strong>Recover:</strong> “The clip isn’t playing here. Find another way to watch it or get the information.” Present blocked embed and scripts-off cases in separate trials. Record whether the participant locates the watch link or transcript independently and whether progress in the transcript survives the interruption.</li>
+        </ol>
+        <h3>Make the release decision</h3>
+        <p>Log each trial as independent, prompted or blocked, with setup, expected result, actual result and steps to reproduce. Ask what the person expected after activating each control. Fix traps, lost focus, inaccessible reading routes, missing essential content, early player requests and dead fallback controls before publishing the embed; rerun failed cases. Choose open placement where discovery or sharing breaks in a disclosure. Keep the visible Play words if they improve speech targeting. Add seeking only if people repeatedly try to revisit moments from the text and the enhancement passes playback and focus checks.</p>
+      </div>
+    </section>
+  </main>
+  <footer><div class="prose"><p class="eyebrow">Florian Geierstanger · Video component design study</p></div></footer>
+</body>
+</html>

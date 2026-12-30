@@ -1,0 +1,19 @@
+@font-face { font-family: Rubik; src: url('../../public/assets/Rubik.woff2') format('woff2'); font-display: swap; font-weight: 300 900; }
+:root { color-scheme: light dark; --paper: #fcfcfd; --ink: #282c34; --accent: #135e52; }
+@media (prefers-color-scheme: dark) { :root { --paper: #282c34; --ink: #fcfcfd; --accent: #9be3d1; } }
+* { box-sizing: border-box; }
+body { margin: 0; padding: 1rem; font: 1.05rem/1.55 Rubik, system-ui, sans-serif; background: var(--paper); color: var(--ink); }
+a { color: inherit; text-underline-offset: .16em; }
+:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.6rem); font-weight: 500; line-height: 1.2; }
+.prose { max-width: 640px; margin-inline: auto; }
+.stage { width: 100%; max-width: 960px; margin-inline: auto; }
+.screen { position: relative; aspect-ratio: 16 / 9; background: #282c34; }
+.screen > iframe, .screen > img, .screen > .mount { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.screen:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+.screen > button { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); font: inherit; min-height: 44px; border: 2px solid #fcfcfd; border-radius: .5rem; background: #282c34; color: #fcfcfd; cursor: pointer; }
+.screen > button[hidden] { display: none; }
+.status { min-block-size: 1.55em; margin-block: .45rem; }
+summary { min-height: 44px; width: fit-content; padding-block: .5rem; cursor: pointer; text-decoration: underline; text-underline-offset: .16em; }
+.able-stage { min-height: 3rem; }
+.able-stage .able { margin-inline: auto; }

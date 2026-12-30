@@ -1,0 +1,210 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import VttTranscript from "./VttTranscript.astro";
+
+interface Props {
+  id: string;
+  provider: "youtube" | "vimeo";
+  videoId: string;
+  title: string;
+  poster: ImageMetadata;
+  posterAlt?: string;
+  lang?: string;
+  transcriptLang?: string;
+  transcriptLabel?: string;
+  transcriptVtt?: string;
+  transcriptMode?: "disclosure" | "inline";
+}
+
+const {
+  id,
+  provider,
+  videoId,
+  title,
+  poster,
+  posterAlt = "",
+  lang = "en",
+  transcriptLang = lang,
+  transcriptLabel,
+  transcriptVtt,
+  transcriptMode = "disclosure",
+} = Astro.props;
+
+const isVimeo = provider === "vimeo";
+const platform = isVimeo ? "Vimeo" : "YouTube";
+const messages = lang.startsWith("de")
+  ? {
+      play: "Video abspielen",
+      read: "Transkript lesen",
+      jump: "Zum Transkript",
+      transcript: "Transkript",
+      back: "Zurück zum Video",
+      loading: `${platform}-Player wird geladen …`,
+      blocked: `Zum Starten im ${platform}-Player auf Abspielen drücken.`,
+      failed: `Das Video konnte hier nicht geladen werden. Erneut abspielen oder auf ${platform} ansehen.`,
+    }
+  : {
+      play: "Play video",
+      read: "Read transcript",
+      jump: "Jump to transcript",
+      transcript: "Transcript",
+      back: "Back to video",
+      loading: `Loading ${platform} player…`,
+      blocked: `Press Play in the ${platform} player to start the video.`,
+      failed: `The video couldn’t load here. Try Play again or watch on ${platform}.`,
+    };
+
+const transcriptId = `${id}-transcript`;
+const hasTranscript = Boolean(transcriptVtt) || Astro.slots.has("transcript");
+const transcriptLanguage = transcriptLabel ? ` (${transcriptLabel})` : "";
+const posterWidths = poster.format === "svg"
+  ? undefined
+  : [480, 720, 960].filter((width) => width < poster.width).concat(Math.min(poster.width, 1440));
+const watchUrl = isVimeo
+  ? `https://vimeo.com/${encodeURIComponent(videoId)}`
+  : `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+const embedUrl = isVimeo
+  ? `https://player.vimeo.com/video/${encodeURIComponent(videoId)}?autoplay=1&dnt=1&title=0&byline=0&portrait=0`
+  : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&enablejsapi=1&playsinline=1&rel=0`;
+---
+
+<video-embed
+  class="layout-grid"
+  lang={lang}
+  data-provider={provider}
+  data-embed-url={embedUrl}
+  data-title={title}
+  data-loading={messages.loading}
+  data-blocked={messages.blocked}
+  data-failed={messages.failed}
+>
+  <figure class="layout-grid">
+    <div class="screen" data-screen id={id} tabindex="-1" aria-label={title} role="group">
+      <Image
+        src={poster}
+        alt={posterAlt}
+        widths={posterWidths}
+        sizes={poster.format === "svg" ? undefined : "(min-width: 1024px) 960px, 100vw"}
+      />
+      <button type="button" class="play" data-play hidden>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M3 1.5 14 8 3 14.5Z" />
+        </svg>
+        {messages.play}<span class="visually-hidden">— {title}</span>
+      </button>
+    </div>
+    <figcaption>
+      {title} (<a href={watchUrl}>{platform}<span class="visually-hidden"> — {title}</span></a>)
+    </figcaption>
+  </figure>
+  <div class="media-links">
+    {hasTranscript && transcriptMode === "inline" && <a href={`#${transcriptId}`}>{messages.jump}{transcriptLanguage}</a>}
+    <p class="status" role="status" data-status></p>
+  </div>
+  {hasTranscript && (transcriptMode === "inline" ? (
+    <section class="transcript" id={transcriptId} aria-labelledby={`${transcriptId}-heading`} tabindex="-1">
+      <h2 id={`${transcriptId}-heading`}>{messages.transcript}{transcriptLanguage}</h2>
+      <div lang={transcriptLang}>
+        {transcriptVtt ? <VttTranscript source={transcriptVtt} /> : <slot name="transcript" />}
+      </div>
+      <p><a href={`#${id}`}>{messages.back}</a></p>
+    </section>
+  ) : (
+    <details class="transcript" id={transcriptId}>
+      <summary>{messages.read}{transcriptLanguage}<span class="visually-hidden">— {title}</span></summary>
+      <div lang={transcriptLang}>
+        {transcriptVtt ? <VttTranscript source={transcriptVtt} /> : <slot name="transcript" />}
+      </div>
+    </details>
+  ))}
+</video-embed>
+
+<script>
+  import { VideoEmbed } from "./video-embed";
+
+  if (!customElements.get("video-embed")) {
+    customElements.define("video-embed", VideoEmbed);
+  }
+</script>
+
+<style>
+  video-embed figure { margin-block-end: var(--space-50); }
+
+  .screen {
+    grid-column: fullwidth;
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    inline-size: 100%;
+    min-inline-size: 0;
+    aspect-ratio: 16 / 9;
+    min-block-size: 200px;
+    background: hsl(var(--hsl-black));
+    margin-block-end: var(--space-50);
+  }
+
+  @media (width > 720px) {
+    .screen { grid-column: widecontent; }
+  }
+
+  .screen > :global(img), .screen > :global(iframe) {
+    grid-area: 1 / 1;
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    border: 0;
+  }
+
+  .screen > :global(img) { object-fit: contain; }
+
+  .play:not([hidden]) {
+    grid-area: 1 / 1;
+    place-self: center;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-50);
+    min-height: 44px;
+    max-width: calc(100% - 1rem);
+    padding: var(--space-50) var(--space-75);
+    border: 2px solid currentColor;
+    border-radius: var(--space-50);
+    color: hsl(var(--hsl-white));
+    background: hsl(var(--hsl-black));
+    cursor: pointer;
+  }
+
+  .play:focus-visible {
+    outline-color: hsl(var(--hsl-white));
+    box-shadow: 0 0 0 5px hsl(var(--hsl-black));
+  }
+
+  @media (forced-colors: active) {
+    .play:focus-visible { outline-color: Highlight; }
+  }
+
+  .media-links, .transcript { grid-column: textcontent; }
+  .status { margin: 0; }
+  .status:not(:empty) { margin-block-start: var(--space-50); }
+  .transcript { margin-block: var(--space-50) var(--space-200); }
+
+  summary {
+    cursor: pointer;
+    width: fit-content;
+    min-height: 44px;
+    padding-block: var(--space-50);
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+</style>
