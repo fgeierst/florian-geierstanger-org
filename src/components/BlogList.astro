@@ -1,0 +1,278 @@
+---
+import BlogItem from "./BlogItem.astro";
+import {
+  countByYear,
+  filterPosts,
+  FILTERS,
+  getBlogPath,
+  getYear,
+  LATEST_COUNT,
+  type Filter,
+} from "../lib/posts";
+
+export interface Props {
+  filter?: Filter;
+  /** Without a year, the latest posts are shown. */
+  year?: number;
+}
+
+const { filter, year } = Astro.props;
+
+const allPosts: any[] = Object.values(
+  import.meta.glob("../pages/blog/[^_]*.md*", { eager: true })
+);
+const sources = import.meta.glob("../pages/blog/[^_]*.md*", {
+  eager: true,
+  query: "?raw",
+  import: "default",
+}) as Record<string, string>;
+const sourceByUrl = new Map(
+  Object.entries(sources).map(([path, source]) => [
+    path.replace(/^\.\.\/pages/, "").replace(/\.mdx?$/, ""),
+    source,
+  ])
+);
+
+const posts = filterPosts(allPosts, filter).sort(
+  (a, b) =>
+    new Date(b.frontmatter.publishDate).valueOf() -
+    new Date(a.frontmatter.publishDate).valueOf()
+);
+const years = countByYear(posts);
+const shown = year
+  ? posts.filter((post) => getYear(post) === year)
+  : posts.slice(0, LATEST_COUNT);
+
+const words = [
+  { filter: undefined, label: "All" },
+  ...FILTERS.map((name) => ({
+    filter: name,
+    label: name[0].toUpperCase() + name.slice(1),
+  })),
+];
+---
+
+<div class="filter-bar">
+  <nav aria-label="Filter posts">
+    <ul>
+      {
+        words.map((word) => (
+          <li>
+            <a
+              href={getBlogPath(word.filter)}
+              aria-current={
+                word.filter !== filter ? undefined : year ? "true" : "page"
+              }
+            >
+              {word.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <span class="divider" aria-hidden="true">·</span>
+  <label class="visually-hidden" for="year">Year</label>
+  <select id="year" autocomplete="off">
+    <option value={getBlogPath(filter)} selected={!year}>Latest</option>
+    {
+      years.map(([value, count]) => (
+        <option value={getBlogPath(filter, value)} selected={value === year}>
+          {value} ({count})
+        </option>
+      ))
+    }
+  </select>
+</div>
+
+<noscript>
+  <style is:inline>
+    .filter-bar select,
+    .filter-bar .divider {
+      display: none;
+    }
+  </style>
+  <p>
+    Years: {
+      years.map(([value], index) => (
+        <Fragment>
+          {index > 0 && ", "}
+          <a href={getBlogPath(filter, value)}>{value}</a>
+        </Fragment>
+      ))
+    }
+  </p>
+</noscript>
+
+<p class="visually-hidden" role="status"></p>
+
+<ul class="blog-list">
+  {
+    shown.map((post) => (
+      <BlogItem post={post} source={sourceByUrl.get(post.url) ?? ""} lang="en" />
+    ))
+  }
+</ul>
+
+<script>
+  /*
+    Choosing a year swaps the list in place. Loading a new page on change would
+    surprise keyboard users, who change the value while arrowing through it.
+  */
+  const select = document.querySelector<HTMLSelectElement>("#year")!;
+  const status = document.querySelector(".filter-bar ~ [role=status]")!;
+  let latestRequest = 0;
+
+  async function show(path: string) {
+    const request = ++latestRequest;
+    try {
+      const response = await fetch(path);
+      if (!response.ok) throw new Error(response.statusText);
+      const page = new DOMParser().parseFromString(
+        await response.text(),
+        "text/html"
+      );
+      if (request !== latestRequest) return;
+      const list = page.querySelector(".blog-list")!;
+      document.querySelector(".blog-list")!.replaceWith(list);
+      document.title = page.title;
+      document
+        .querySelector(".filter-bar a[aria-current]")
+        ?.setAttribute(
+          "aria-current",
+          path === select.options[0].value ? "page" : "true"
+        );
+      status.textContent =
+        list.children.length === 1 ? "1 post" : `${list.children.length} posts`;
+    } catch {
+      location.assign(path);
+    }
+  }
+
+  select.addEventListener("change", () => {
+    history.pushState(null, "", select.value);
+    show(select.value);
+  });
+
+  addEventListener("popstate", () => {
+    select.value = location.pathname;
+    show(location.pathname);
+  });
+</script>
+
+<style>
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-50) var(--space-75);
+    margin-block-end: var(--space-200);
+
+    & ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-50) var(--space-75);
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    & li {
+      margin: 0;
+    }
+
+    & a {
+      text-decoration: none;
+
+      &[aria-current] {
+        text-decoration: underline;
+        text-decoration-color: currentColor;
+        text-decoration-thickness: 2px;
+      }
+    }
+
+    /* No dot where the year wraps onto its own line */
+    @media (width < 360px) {
+      & .divider {
+        display: none;
+      }
+    }
+
+    /* Wide screens: the year moves to the right */
+    @media (width >= 600px) {
+      & {
+        column-gap: var(--space-150);
+
+        & ul {
+          column-gap: var(--space-150);
+        }
+
+        & .divider {
+          display: none;
+        }
+
+        & select {
+          margin-inline-start: auto;
+        }
+      }
+    }
+  }
+
+  select {
+    border: 0;
+    padding: 0;
+    min-height: var(--space-200);
+    cursor: pointer;
+    background-color: var(--color-background);
+  }
+
+  /* Customizable select; other browsers keep their own */
+  @supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+      appearance: base-select;
+    }
+
+    select {
+      align-items: center;
+      gap: var(--space-50);
+
+      &::picker-icon {
+        font-size: 0.6em;
+        opacity: 0.7;
+      }
+
+      &::picker(select) {
+        position-area: bottom span-left;
+        max-height: 20rem;
+        margin-block: 0.25rem;
+        padding: var(--space-50);
+        border: 2px solid hsla(var(--hsl-text), 0.5);
+        border-radius: var(--space-50);
+        background-color: var(--color-background);
+        color: var(--color-text);
+      }
+
+      & option {
+        padding: 0.35rem var(--space-75);
+        min-height: var(--space-200);
+        font-variant-numeric: tabular-nums;
+
+        &::checkmark {
+          display: none;
+        }
+
+        &:checked {
+          text-decoration: underline;
+          text-decoration-thickness: 2px;
+          text-underline-offset: 0.15em;
+        }
+
+        &:hover,
+        &:focus-visible {
+          background-color: hsla(var(--hsl-text), 0.06);
+        }
+      }
+    }
+  }
+</style>

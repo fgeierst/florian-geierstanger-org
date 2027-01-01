@@ -1,38 +1,28 @@
-# r0003 feat(blog): filtering with imported archives
+# r0003 feat(blog): filter by kind and year
 
-- **Status:** Proposal, nothing built
+- **Status:** Done
 - **Date:** 2027-01-01
 - **Mockups:** [design canvas](https://claude.ai/artifact/NNBfxU1wBQK36oWPcWjXCD) (private; volumes and note texts are made up)
 
 ## Problem
 
-`/blog` is one list of all posts. With Twitter and Mastodon archives it grows to thousands of lines, and the few articles disappear between notes.
+`/blog` was one list of all posts. With Twitter and Mastodon archives it would grow to thousands of lines.
 
-## Proposals
+## Decisions
 
-| | Idea | Gains | Costs |
-|---|---|---|---|
-| A | A line of words (All, Articles, Notes, Quotes) and a line of years | Familiar, like the main navigation | "All" is still mostly old notes |
-| B | `/blog` shows only what was written here; one sentence links to the archive | Blog looks as it does today | Imports are easy to miss |
-| C | Runs of notes fold into one line ("23 notes, April to June 2026") | One timeline, no controls | Where to fold needs a rule; lines change as posts arrive |
-| D | Archive page as a table: years by kind, with counts | Shows the whole archive at once | A second page |
-| E | Search field in the archive, on top of D | The way to find one old post | Needs JavaScript and a search index |
+- **Filter:** one line of words: All, Articles, Notes, Quotes.
+- **Years:** a plain customizable select (`appearance: base-select`). "Latest" shows the newest 25 posts and has no count; each year shows all its posts, with the count in parentheses.
+- **Layout:** one line. The select is on the right; on phones it follows the words after a dot.
+- **URLs:** every view is a prebuilt page, such as `/blog/notes/2024/`.
+- **Without a page load:** choosing a year swaps the list in place, so that arrowing through the options does not navigate (WCAG 3.2.2). Without JavaScript, year links replace the select.
+- **Browsers without `base-select`** show their own select.
 
-## Recommendation
+Other ideas (writing first, folded runs, a year table, search) are on the canvas.
 
-B for `/blog`, with A's words reading **Writing, Notes, Quotes, Archive**, and D as the Archive page. E later, if wanted.
-
-- **Writing:** articles, quotes and new notes.
-- **Notes, Quotes:** only those written here.
-- **Archive:** everything, imports included, one page per year and kind.
-
-Each view is a prebuilt page with its own URL and needs no JavaScript. `All` is not needed.
-
-If new notes become frequent enough to bury articles again, add an Articles word.
-
-## To settle before importing
+## To settle before importing archives
 
 - **Replies and reposts:** suggested: skip reposts (others' words) and, at first, replies (they need the other post, see r0002).
-- **Page size:** estimated 1.5 MB of HTML for 5,000 lines, so split by year.
-- **Storage:** imports belong outside `src/pages/blog/`, for example in a content collection. `blog.astro` loads every file there twice (module and source).
+- **Page size:** a busy year can be several hundred lines.
+- **Storage:** imports belong outside `src/pages/blog/`, for example in a content collection. The list loads every file there twice (module and source).
+- **Articles** may get buried under All; the Articles word is the way to them.
 - **Old posts:** decide whether all of them should be public again.

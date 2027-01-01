@@ -1,0 +1,34 @@
+---
+/* /blog/notes/, /blog/2024/, /blog/notes/2024/ and so on */
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import BlogList from "../../components/BlogList.astro";
+import {
+  countByYear,
+  filterPosts,
+  FILTERS,
+  getBlogPath,
+} from "../../lib/posts";
+
+export function getStaticPaths() {
+  const posts: any[] = Object.values(
+    import.meta.glob("./[^_]*.md*", { eager: true })
+  );
+  return [undefined, ...FILTERS].flatMap((filter) =>
+    [undefined, ...countByYear(filterPosts(posts, filter)).map(([y]) => y)]
+      // /blog/ itself is blog.astro
+      .filter((year) => filter || year)
+      .map((year) => ({
+        params: { view: getBlogPath(filter, year).slice("/blog/".length, -1) },
+        props: { filter, year },
+      }))
+  );
+}
+
+const { filter, year } = Astro.props;
+const name = filter && filter[0].toUpperCase() + filter.slice(1);
+const documentTitle = ["Blog", name, year].filter(Boolean).join(", ");
+---
+
+<BaseLayout title="Blog" documentTitle={documentTitle} lang="en">
+  <BlogList filter={filter} year={year} />
+</BaseLayout>

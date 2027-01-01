@@ -1,6 +1,14 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getExcerpt, getKind, getPlatform, truncate } from "../src/lib/posts.ts";
+import {
+  countByYear,
+  filterPosts,
+  getBlogPath,
+  getExcerpt,
+  getKind,
+  getPlatform,
+  truncate,
+} from "../src/lib/posts.ts";
 
 const frontmatter = '---\ncategory: "note"\n---\n\n';
 
@@ -82,4 +90,30 @@ test("skips a leading omission mark in a quote", () => {
 test("decodes entities and leaves out bare URLs", () => {
   const source = `${frontmatter}About <code>&lt;audio&gt;</code>, <em>video</em> &amp; more.\n\nhttps://example.com/a/`;
   assert.equal(getExcerpt(source, "note").text, "About <audio>, video & more.");
+});
+
+const post = (publishDate: string, category?: string) => ({
+  frontmatter: { publishDate, category },
+});
+
+test("filters by kind, articles being the posts without one", () => {
+  const posts = [post("2026-01-01"), post("2026-01-02", "note"), post("2025-01-01", "quote")];
+  assert.deepEqual(filterPosts(posts), posts);
+  assert.deepEqual(filterPosts(posts, "articles"), [posts[0]]);
+  assert.deepEqual(filterPosts(posts, "notes"), [posts[1]]);
+  assert.deepEqual(filterPosts(posts, "quotes"), [posts[2]]);
+});
+
+test("counts posts per year, newest year first", () => {
+  assert.deepEqual(
+    countByYear([post("2024-12-31"), post("2026-01-01"), post("2024-01-01")]),
+    [[2026, 1], [2024, 2]],
+  );
+});
+
+test("builds the address of a view", () => {
+  assert.equal(getBlogPath(), "/blog/");
+  assert.equal(getBlogPath("notes"), "/blog/notes/");
+  assert.equal(getBlogPath(undefined, 2024), "/blog/2024/");
+  assert.equal(getBlogPath("notes", 2024), "/blog/notes/2024/");
 });

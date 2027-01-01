@@ -74,3 +74,34 @@ export function getPlatform(url: string): string {
   if (host.includes("mastodon") || pathname.startsWith("/@")) return "Mastodon";
   return host;
 }
+
+/** How many posts a view shows before a year is chosen. */
+export const LATEST_COUNT = 25;
+
+export const FILTERS = ["articles", "notes", "quotes"] as const;
+export type Filter = (typeof FILTERS)[number];
+
+type Dated = { frontmatter: { category?: unknown; publishDate: string } };
+
+export function filterPosts<T extends Dated>(posts: T[], filter?: Filter): T[] {
+  if (!filter) return posts;
+  const kind = { articles: undefined, notes: "note", quotes: "quote" }[filter];
+  return posts.filter((post) => getKind(post.frontmatter.category) === kind);
+}
+
+export function getYear(post: Dated): number {
+  return new Date(post.frontmatter.publishDate).getUTCFullYear();
+}
+
+/** Years with their number of posts, newest first. */
+export function countByYear(posts: Dated[]): [year: number, count: number][] {
+  const counts = new Map<number, number>();
+  for (const post of posts) {
+    counts.set(getYear(post), (counts.get(getYear(post)) ?? 0) + 1);
+  }
+  return [...counts].sort(([a], [b]) => b - a);
+}
+
+export function getBlogPath(filter?: Filter, year?: number): string {
+  return `/${["blog", filter, year].filter(Boolean).join("/")}/`;
+}
