@@ -78,3 +78,8 @@ test("skips a leading omission mark in a quote", () => {
     );
   }
 });
+
+test("decodes entities and leaves out bare URLs", () => {
+  const source = `${frontmatter}About <code>&lt;audio&gt;</code>, <em>video</em> &amp; more.\n\nhttps://example.com/a/`;
+  assert.equal(getExcerpt(source, "note").text, "About <audio>, video & more.");
+});
