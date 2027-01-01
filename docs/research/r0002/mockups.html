@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Post categories: design options</title>
-<meta name="claude:search" content="Static design mockups for adding notes, quotes and copies of social posts to a minimal blog. Compares four one-line list styles, three post layouts and three ways to link back to the original conversation.">
+<title>Notes and quotes: design mockups</title>
+<meta name="claude:search" content="Static design mockups for notes and quotes on a minimal blog: one-line list entries, untitled post pages, posts with images and video, and replies to other social posts.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 @font-face { font-family: Rubik; font-weight: 300 900; src: url("../../../public/assets/Rubik.woff2"); }
@@ -25,156 +25,149 @@ li { margin-bottom: .5rem; }
 li a { text-decoration: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* B: marker column */
-.marker { list-style: none; }
-.marker li { position: relative; }
-.marker li::before { position: absolute; left: -1.4rem; width: 1rem; text-align: center; content: "•" / ""; }
-.marker li.quote::before { content: "“" / ""; font-size: 1.5em; line-height: 1.1; }
-.marker li.note::before { content: "–" / ""; }
-
-/* C: bar */
-.bar { list-style: none; }
-.bar li { position: relative; }
-.bar li::before { position: absolute; left: -1.25rem; content: "•" / ""; }
-.bar li.quote::before, .bar li.note::before { content: "" / ""; left: -1.1rem; top: .15em; height: 1.2em; border-left: 3px solid; }
-.bar li.note::before { border-left-style: dotted; }
-
-/* D: typography */
-.typo li.quote .t::before { content: "“"; }
-.typo li.quote .t::after { content: "”"; }
-.typo li.note .t { font-style: italic; font-weight: 300; }
-
 .mock + p { margin-top: .75rem; }
-.date { font-style: italic; }
+.date { font-style: italic; margin-bottom: .75rem; }
 .title { font-size: 1.4em; font-weight: 500; margin: .75rem 0 1.25rem; }
 figure { margin: 1rem 0 1.5rem; }
 blockquote { margin: 0; border-left: 3px solid; padding-left: 1rem; }
 blockquote p:last-child { margin: 0; }
 figcaption { margin-top: .5rem; padding-left: 3rem; font-style: italic; }
 figcaption a { text-decoration: none; }
-.soft { border-left-style: dotted; }
 .meta { font-style: italic; }
+.meta a { text-decoration: underline; text-decoration-color: var(--line); }
+.media img, .media video { display: block; width: 100%; height: auto; border-radius: .25rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: .5rem; }
+.two img { aspect-ratio: 4 / 3; object-fit: cover; }
+.play { position: relative; }
+.play img { aspect-ratio: 16 / 9; object-fit: cover; }
+.play button { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font: inherit; padding: .5rem 1rem; border: 2px solid var(--text); border-radius: .25rem; background: var(--bg); color: var(--text); }
+summary { font-style: italic; }
+details blockquote { margin-top: .5rem; }
 </style>
 </head>
 <body>
 <main>
-<h1>Notes, quotes and social posts: design options</h1>
-<p>All frames use the blog’s own font, colours and quote style. Dashed borders belong to this page, not to the blog. Entries marked “sample” are placeholder text.</p>
+<h1>Notes and quotes: design mockups</h1>
+<p>Built from the blog’s own font, colours and quote style. Dashed borders belong to this page, not to the blog. People and text marked “sample” are made up.</p>
 
-<h2>1. The blog overview: one line per entry</h2>
-
-<section id="a">
-<h3>A. A word next to the date (recommended)</h3>
-<p>Articles stay exactly as today. Only the new kinds get a label.</p>
+<h2>1. Blog overview</h2>
+<section id="list">
 <div class="mock"><ul>
-<li><a href="#a">Interaktiver Kurs: Barrierefreie Schulwebseiten erstellen (31 Jul 2026)</a></li>
-<li><a href="#a">Sample: a short thought about focus styles … (12 Jul 2026 · Note)</a></li>
-<li><a href="#a">Accessibility Videos (3 Jul 2026)</a></li>
-<li><a href="#a">Quoting François Chollet (1 Nov 2025 · Quote)</a></li>
-<li><a href="#a">Accessibility Meetup Munich (20 Jun 2024)</a></li>
+<li><a href="#list">Interaktiver Kurs: Barrierefreie Schulwebseiten erstellen (31 Jul 2026)</a></li>
+<li><a href="#list">Sample note: a short thought about focus styles … (12 Jul 2026 · Note)</a></li>
+<li><a href="#list">Accessibility Videos (3 Jul 2026)</a></li>
+<li><a href="#list"><span class="sr">Quote: </span><span lang="de"><q>Es gibt keine Übergangsfristen mehr.</q></span> (2 May 2026)</a></li>
+<li><a href="#list">Photo (3 Mar 2026 · Note)</a></li>
+<li><a href="#list">Quoting François Chollet (1 Nov 2025)</a></li>
+<li><a href="#list"><span class="sr">Quote: </span><span lang="en"><q>I now have several years of data on self-reported focus …</q></span> (5 Oct 2025)</a></li>
 </ul></div>
-<p style="margin:.75rem 0 0">For: no legend, no icons, reads the same for everyone. Against: the least visual; lines get slightly longer.</p>
+<p>Quotes show their first words in quotation marks, in the style of their own language. Notes show their first words and the word “Note”. A quote with a title shows the title. Dates here are samples.</p>
 </section>
 
-<section id="b">
-<h3>B. The bullet becomes the marker</h3>
-<p>• article, “ quote, – note. Each link also needs the hidden word for screen readers.</p>
-<div class="mock"><ul class="marker">
-<li><a href="#b">Interaktiver Kurs: Barrierefreie Schulwebseiten erstellen (31 Jul 2026)</a></li>
-<li class="note"><a href="#b"><span class="sr">Note: </span>Sample: a short thought about focus styles … (12 Jul 2026)</a></li>
-<li><a href="#b">Accessibility Videos (3 Jul 2026)</a></li>
-<li class="quote"><a href="#b"><span class="sr">Quote: </span>Quoting François Chollet (1 Nov 2025)</a></li>
-<li><a href="#b">Accessibility Meetup Munich (20 Jun 2024)</a></li>
-</ul></div>
-<p style="margin:.75rem 0 0">For: very quiet, adds no width, types line up in a column. Against: readers have to learn the symbols.</p>
-</section>
-
-<section id="c">
-<h3>C. The quote bar in the margin</h3>
-<p>Solid bar for quotes, dotted for notes. Reuses the blockquote line.</p>
-<div class="mock"><ul class="bar">
-<li><a href="#c">Interaktiver Kurs: Barrierefreie Schulwebseiten erstellen (31 Jul 2026)</a></li>
-<li class="note"><a href="#c"><span class="sr">Note: </span>Sample: a short thought about focus styles … (12 Jul 2026)</a></li>
-<li><a href="#c">Accessibility Videos (3 Jul 2026)</a></li>
-<li class="quote"><a href="#c"><span class="sr">Quote: </span>Quoting François Chollet (1 Nov 2025)</a></li>
-<li><a href="#c">Accessibility Meetup Munich (20 Jun 2024)</a></li>
-</ul></div>
-<p style="margin:.75rem 0 0">For: same line as the blockquote. Against: solid and dotted are easy to confuse, and nothing says what they mean.</p>
-</section>
-
-<section id="d">
-<h3>D. Typography only</h3>
-<p>Quotes sit in quotation marks, notes are light italic.</p>
-<div class="mock"><ul class="typo">
-<li><a href="#d">Interaktiver Kurs: Barrierefreie Schulwebseiten erstellen (31 Jul 2026)</a></li>
-<li class="note"><a href="#d"><span class="sr">Note: </span><span class="t">Sample: a short thought about focus styles …</span> (12 Jul 2026)</a></li>
-<li><a href="#d">Accessibility Videos (3 Jul 2026)</a></li>
-<li class="quote"><a href="#d"><span class="sr">Quote: </span><span class="t">Understanding is always self-built</span> (1 Nov 2025)</a></li>
-<li><a href="#d">Accessibility Meetup Munich (20 Jun 2024)</a></li>
-</ul></div>
-<p style="margin:.75rem 0 0">For: no extra elements. Against: light italic is harder to read and easy to miss; quote titles must be the quoted words.</p>
-</section>
-
-<h2>2. The post page</h2>
-<p>Proposed rule: <strong>a bar means these words were first published somewhere else.</strong></p>
+<h2>2. Post pages</h2>
+<p>No title is shown unless the post has one. <strong>The bar means someone else’s words.</strong> Your own writing never gets it, wherever it was first posted.</p>
 
 <section id="quote">
-<h3>Quote from a web page</h3>
+<h3>Quote without a title (the usual case)</h3>
+<div class="mock">
+<div class="date">2 May 2026</div>
+<figure lang="de"><blockquote><p>Es gibt keine Übergangsfristen mehr.</p></blockquote>
+<figcaption>— <a href="#quote">Sven Niklas, Barriere? Los! Podcast</a></figcaption></figure>
+<p>Sample comment of your own.</p>
+</div>
+<h3>Quote with a title</h3>
 <div class="mock">
 <div class="date">1 November 2025</div>
 <div class="title">Quoting François Chollet</div>
-<figure><blockquote><p>To really understand a concept, you have to “invent” it yourself in some capacity. Understanding doesn’t come from passive content consumption. It is always self-built.</p></blockquote>
+<figure><blockquote><p>To really understand a concept, you have to “invent” it yourself in some capacity.</p></blockquote>
 <figcaption>— <a href="#quote">François Chollet</a></figcaption></figure>
-<p>Your own comment can follow here (sample).</p>
 <p>via <a href="#quote">Simon Willison</a></p>
 </div>
-<p style="margin:.75rem 0 0">Today’s page, unchanged. The author name links to the source page.</p>
 </section>
 
-<section id="p1">
-<h3>P1. Social post copy, same frame as a quote (recommended for imports)</h3>
-<div class="mock">
-<div class="date">3 March 2026</div>
-<div class="title">Note</div>
-<figure><blockquote><p>Sample post: trying out the new focus-visible styles. Small change, big difference for keyboard users.</p></blockquote>
-<figcaption>— me on Bluesky · <a href="#p1">View the conversation</a></figcaption></figure>
-</div>
-<p style="margin:.75rem 0 0">For: imports look like quotes, with one component for both. Against: quoting yourself can look odd.</p>
-</section>
-
-<section id="p2">
-<h3>P2. Written here first, then shared (recommended for native notes)</h3>
+<section id="note">
+<h3>Note written on the blog</h3>
 <div class="mock">
 <div class="date">12 July 2026</div>
-<div class="title">Note</div>
 <p>Sample note: a short thought about focus styles that does not need a headline or a whole article.</p>
-<p class="meta">Reply on <a href="#p2">Mastodon</a> or <a href="#p2">Bluesky</a></p>
+<p class="meta">Reply on <a href="#note">Mastodon</a> or <a href="#note">Bluesky</a></p>
 </div>
-<p style="margin:.75rem 0 0">For: your own writing looks like your own writing. Against: two looks for notes.</p>
-</section>
-
-<section id="p3">
-<h3>P3. Alternative: every note gets a dotted bar</h3>
+<h3>Note copied from Twitter, Mastodon or Bluesky</h3>
 <div class="mock">
 <div class="date">3 March 2026</div>
-<div class="title">Note</div>
-<figure><blockquote class="soft"><p>Sample post: trying out the new focus-visible styles. Small change, big difference for keyboard users.</p></blockquote>
-<figcaption>— <a href="#p3">Bluesky</a></figcaption></figure>
+<p>Sample post: trying out the new focus-visible styles. Small change, big difference for keyboard users.</p>
+<p class="meta">First posted on Bluesky · <a href="#note">View the conversation</a></p>
 </div>
-<p style="margin:.75rem 0 0">For: notes are recognisable everywhere. Against: a second bar style whose meaning readers must guess.</p>
 </section>
 
-<h2>3. Getting back to the conversation</h2>
-<section id="t">
-<h3>T1. Link only (recommended to start)</h3>
-<div class="mock"><p class="meta">Reply on <a href="#t">Mastodon</a> or <a href="#t">Bluesky</a></p></div>
-<p>Nothing to fetch or maintain. Readers see replies on the platform.</p>
-<h3>T2. Link with a reply count, refreshed by the daily build</h3>
-<div class="mock"><p class="meta">4 replies on <a href="#t">Mastodon</a> · 2 on <a href="#t">Bluesky</a> (sample numbers)</p></div>
-<p>Shows that a conversation exists. The build then depends on two more services.</p>
-<h3>T3. Replies loaded on click</h3>
-<div class="mock"><p class="meta"><a href="#t">View the conversation on Bluesky</a></p><button type="button">Load replies</button></div>
-<p style="margin:.75rem 0 0">Replies on the page without storing them. Needs JavaScript, error states and a privacy note.</p>
+<h2>3. Images and video</h2>
+<p>Media stays in the text column, between your words and the conversation link.</p>
+<section id="image">
+<h3>One image</h3>
+<div class="mock">
+<div class="date">13 April 2026</div>
+<p>Sample note: slides from my talk on testing with browser DevTools.</p>
+<div class="media"><img src="../../../src/assets/blog/2026-talk-testing-devtools.jpg" alt="Three slides from a talk on accessibility testing with browser DevTools"></div>
+<p class="meta" style="margin-top:.75rem">First posted on Mastodon · <a href="#image">View the conversation</a></p>
+</div>
+</section>
+<section id="images">
+<h3>Several images</h3>
+<div class="mock">
+<div class="date">20 June 2024</div>
+<p>Sample note: a good evening at the meetup.</p>
+<div class="media two"><img src="../../../src/assets/blog/2024-06-accessibility-meetup-munich.jpeg" alt="Audience facing a speaker and a slide reading Accessibility Meetup Munich"><img src="../../../src/assets/blog/devdays-talk-florian.jpg" alt="Speaker with a microphone in front of a projected web page about yaks"></div>
+<p class="meta" style="margin-top:.75rem">Reply on <a href="#images">Bluesky</a></p>
+</div>
+<p>Side by side when there is room, stacked on a phone. The crop is for the overview; each image should link to the full file.</p>
+</section>
+<section id="video">
+<h3>Video</h3>
+<div class="mock">
+<div class="date">2 June 2026</div>
+<p>Sample note: a short scene from the film.</p>
+<div class="media play"><img src="../../../src/assets/projekte/tanger_still.jpg" alt=""><button type="button">Play video</button></div>
+<p class="meta" style="margin-top:.75rem">First posted on Twitter · <a href="#video">View the original</a></p>
+</div>
+<p>Your own files play in the browser’s video player, without autoplay. YouTube and Vimeo use the existing click-to-load embed. Speech needs captions.</p>
+</section>
+
+<h2>4. Replies to someone else’s post</h2>
+
+<section id="r1">
+<h3>R1. One line of context</h3>
+<div class="mock">
+<div class="date">8 August 2026</div>
+<p class="meta">In reply to <a href="#r1">Sample Person on Bluesky</a></p>
+<p>Sample reply: yes, and it also works with a keyboard if you keep the button a real button.</p>
+<p class="meta">First posted on Bluesky · <a href="#r1">View the conversation</a></p>
+</div>
+<p>Stores nothing of theirs. The reply may make little sense on its own.</p>
+</section>
+
+<section id="r2">
+<h3>R2. Their post above yours (recommended)</h3>
+<div class="mock">
+<div class="date">8 August 2026</div>
+<figure><blockquote><p>Sample question: is there a way to show a disclosure without writing any JavaScript?</p></blockquote>
+<figcaption>— <a href="#r2">Sample Person on Bluesky</a></figcaption></figure>
+<p>Sample reply: yes, and it also works with a keyboard if you keep the button a real button.</p>
+<p class="meta">First posted on Bluesky · <a href="#r2">View the conversation</a></p>
+</div>
+<p>Readable on its own, and it follows the bar rule. You keep a copy of their words, which stays if they edit or delete the original.</p>
+</section>
+
+<section id="r3">
+<h3>R3. Their post folded away</h3>
+<div class="mock">
+<div class="date">8 August 2026</div>
+<details><summary>In reply to Sample Person</summary>
+<figure><blockquote><p>Sample question: is there a way to show a disclosure without writing any JavaScript?</p></blockquote>
+<figcaption>— <a href="#r3">Sample Person on Bluesky</a></figcaption></figure></details>
+<p>Sample reply: yes, and it also works with a keyboard if you keep the button a real button.</p>
+<p class="meta">First posted on Bluesky · <a href="#r3">View the conversation</a></p>
+</div>
+<p>Your words come first. Readers need a click for the context, and the copy is stored as in R2.</p>
 </section>
 </main>
 </body>

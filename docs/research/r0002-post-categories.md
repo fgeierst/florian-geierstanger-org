@@ -1,20 +1,20 @@
 # r0002 feat(blog): notes, quotes and social post copies
 
-- **Status:** Proposed, waiting for a decision
+- **Status:** Proposed; list and bar rules decided, reply layout open
 - **Date:** 2027-01-01
 - **Mockups:** [`r0002/mockups.html`](r0002/mockups.html) (open locally; the images below are taken from it)
 
 ## Goal
 
-Add two post kinds next to articles: **Note** (short, no headline needed, possibly a copy of a Mastodon, Bluesky or Twitter post) and **Quote** (a passage from a web page with its link). Keep the design minimal and keep one entry per list item. Readers must be able to get from a social post copy to the original conversation. On-site comments are out of scope.
+Add two post kinds next to articles: **Note** (short, never has a title, possibly a copy of a Mastodon, Bluesky or Twitter post) and **Quote** (a passage from a web page with its link, usually without a title). Keep the design minimal and keep one entry per list item. Readers must be able to get to the original conversation. On-site comments are out of scope.
 
-## Recommendation
+## Decisions
 
-1. **List:** option A, a word next to the date.
-2. **Post page:** a solid bar means "first published somewhere else". Quotes and imported posts get it (P1), notes written here do not (P2).
-3. **Conversation:** link only (T1). Add reply counts later if wanted (T2).
+- Notes have no title. Quotes may have one, such as "Quoting …", but mostly do not.
+- In the list, quotes are marked by quotation marks.
+- Your own writing never looks like a quote, including posts copied from elsewhere.
 
-Option B is the choice if the list should carry a visual mark rather than a word.
+An earlier round compared a bullet marker, a margin bar and light italics for the list, and a quote-style frame for copied posts. These are dropped; commit `5378a1c` has them.
 
 ## Reference: Simon Willison
 
@@ -24,87 +24,90 @@ Taken over: credit and "via", untitled notes. Left out: tags, type navigation, a
 
 ## 1. Blog overview
 
-### A. Word next to the date (recommended)
+![List with quotes in quotation marks and notes labelled Note](r0002/list.png)
 
-![List where only notes and quotes carry a word after the date](r0002/a.png)
+| Entry | List text |
+|:--|:--|
+| Article | Title (date) |
+| Note | First words (date · Note) |
+| Note with media only | "Photo" or "Video" (date · Note) |
+| Quote without title | “First words” (date) |
+| Quote with title | Title (date) |
 
-### B. Bullet as marker
+Use `<span lang="…"><q>…</q></span>` so that German quotes get „…“ and English ones “…”: the marks follow the language around the `<q>`, not its own. Screen readers often skip quotation marks, so each quote link also starts with a hidden "Quote: ". First words are cut at a word boundary after about 60 characters. "One line" means one list item: long text still wraps on a phone.
 
-![List with a quotation mark or dash in place of some bullets](r0002/b.png)
+## 2. Post pages
 
-### C. Bar in the margin
+The bar means someone else's words. A post without a title shows only its date; it still gets a visually hidden `h1` and a `<title>` such as "Note, 12 July 2026".
 
-![List with a solid or dotted vertical bar in place of some bullets](r0002/c.png)
+![Quote pages with and without a title](r0002/quote.png)
 
-### D. Typography only
+![Note pages, written on the blog and copied from elsewhere](r0002/note.png)
 
-![List with quotation marks and light italic titles](r0002/d.png)
+## 3. Images and video
 
-## 2. Post page
+![Note with one image](r0002/image.png)
 
-### Quote
+![Note with two images](r0002/images.png)
 
-![Quote post with bar, author link and via line](r0002/quote.png)
+![Note with a video](r0002/video.png)
 
-### P1. Imported social post (recommended for copies)
+Files are stored in the repository, so a copy survives if the platform or account goes away. Images need alt text, and speech in video needs captions. Large video files make the repository and the FTP upload heavier.
 
-![Social post in the quote style with a link to the conversation](r0002/p1.png)
+## 4. Replies to someone else's post
 
-### P2. Note written here (recommended for native notes)
+![R1: a line naming the person replied to](r0002/r1.png)
 
-![Plain note with reply links below](r0002/p2.png)
+![R2: their post in a quote above the reply](r0002/r2.png)
 
-### P3. Dotted bar for all notes
+![R3: their post folded behind a summary](r0002/r3.png)
 
-![Note with a dotted bar](r0002/p3.png)
+**Recommended: R2**, with R1 where you would rather not copy their post. Copy only the post you answer directly, not the whole thread, and remove the copy if they ask. A thread of your own posts becomes one note.
 
-## 3. Back to the conversation
+## Conversation links
 
-![Link only, reply counts, and replies on click](r0002/t.png)
-
-A fourth way, storing copies of other people's replies, is not proposed: it publishes their words without asking, and later edits and deletions would not carry over.
+A plain link to the original. Reply counts could be added later by the daily build. Storing other people's replies is not proposed.
 
 ## Content model
 
-Files stay in `src/pages/blog/`. No `category` means article. `category: "quote"` already exists on one post.
+Files stay in `src/pages/blog/`. No `category` means article.
 
 ```yaml
-# Quote
-title: "Quoting François Chollet"
-publishDate: "2025-11-01"
+# Quote (title optional)
+publishDate: "2026-05-02"
 category: "quote"
-source: { author: "François Chollet", url: "…", via: "…" }
+source: { author: "…", url: "…", via: "…" }
 
-# Copy of a post first published elsewhere (bar)
+# Note copied from elsewhere
 publishDate: "2026-03-03"
 category: "note"
 original: "https://bsky.app/profile/…/post/…"
 
-# Note written here, then shared (no bar)
+# Note written here, then shared (added after sharing)
 publishDate: "2026-07-12"
 category: "note"
 discussion: ["https://mastodon.social/@kinoauge/…"]
-```
 
-- The copy's text and images live in the repository, so it survives if the platform or account goes away. Images need alt text.
-- Twitter: copy the text by hand or from the account's data export, and keep the link.
-- A `discussion` link exists only after sharing, so it is added in a second commit.
+# Reply
+category: "note"
+original: "https://bsky.app/profile/…/post/…"
+replyTo: { author: "…", url: "…", text: "…" } # without text: R1
+```
 
 ## What implementation touches
 
 | File | Change |
 |:--|:--|
-| `BlogItem.astro` | Add the label; build list text for untitled notes |
-| `PostLayout.astro` | Heading and `<title>` fallback for untitled notes; render source and conversation links |
-| `Blockquote.astro` | Reused; allow the "conversation" link in the caption |
-| `sitemap.astro` | Handle untitled notes, or leave notes out |
-| `.pages.yml` | Add the new fields if posts should be editable there |
-
-An untitled note shows its first words in the list, cut at a word boundary after about 60 characters, and "Note, 12 July 2026" as its page title. "One line" means one list item: long titles still wrap on a phone, as they do today.
+| `BlogItem.astro` | Label, quotation marks, list text for untitled posts |
+| `PostLayout.astro` / `BaseLayout.astro` | Hidden heading and `<title>` for untitled posts; source, reply and conversation lines |
+| `Blockquote.astro` | Reused for quotes and reply context |
+| New media component | One or several images; video player |
+| `sitemap.astro` | Handle untitled posts, or leave notes out |
+| `.pages.yml` | New fields, if posts should be editable there |
 
 ## Open questions
 
-1. A, or B?
-2. Should a link shared *without* a quoted passage also count as "Quote", or be named "Link"?
-3. Should notes appear in the main list (assumed here), given they may soon outnumber articles?
-4. Keep old "Notes January 2024" as an article (assumed), or split it into quotes?
+1. Should a titled quote also be in quotation marks in the list? The mockup shows the plain title.
+2. R1, R2 or R3 for replies?
+3. Should notes appear in the main list (assumed here)?
+4. Should a link without a quoted passage count as "Quote"?
