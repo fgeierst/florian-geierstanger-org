@@ -43,7 +43,8 @@ export function getExcerpt(source: string, kind: Kind): { text: string; lang?: s
     const quoted = component?.[2] ?? markdown?.[0].replace(/^>\s?/gm, "");
     if (quoted) {
       return {
-        text: truncate(toPlainText(quoted)),
+        // A leading "[...]" marks an omission: kept on the page, noise in the list
+        text: truncate(toPlainText(quoted).replace(/^(\[(\.{3}|…)\]|\((\.{3}|…)\))\s*/, "")),
         lang: component?.[1].match(/\blang="([^"]*)"/)?.[1],
       };
     }

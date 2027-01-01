@@ -69,3 +69,12 @@ test("names the platform", () => {
   assert.equal(getPlatform("https://chaos.social/@a/1"), "Mastodon");
   assert.equal(getPlatform("https://www.example.com/a"), "example.com");
 });
+
+test("skips a leading omission mark in a quote", () => {
+  for (const mark of ["[...]", "[…]", "(…)"]) {
+    assert.equal(
+      getExcerpt(`${frontmatter}> ${mark} kept words […] here`, "quote").text,
+      "kept words […] here",
+    );
+  }
+});
