@@ -1,24 +1,40 @@
 ---
 import { formatDate, postTransitionName } from "../i18n/utils";
+import { CLAMP_FROM, getExcerpt, getKind } from "../lib/posts";
 import { withTrailingSlash } from "../lib/url";
 
 export interface Props {
   post: any;
+  /** The Markdown or MDX source, used for posts without a title. */
+  source: string;
   lang?: string;
 }
 
-const { post, lang = "de" } = Astro.props;
-const localDate = formatDate(post.frontmatter.publishDate, lang, "short");
+const { post, source, lang = "de" } = Astro.props;
+const { title, publishDate, category } = post.frontmatter;
+const localDate = formatDate(publishDate, lang, "short");
+const kind = getKind(category);
+const label = kind && { note: "Note", quote: "Quote" }[kind];
+const meta = label ? `${label}, ${localDate}` : localDate;
+
+const excerpt = title ? undefined : getExcerpt(source, kind ?? "note");
+const isLong = (excerpt?.text.length ?? 0) > CLAMP_FROM;
+const textLang = excerpt?.lang ?? post.frontmatter.lang;
 ---
 
 <li class="post-preview">
-  <a href={withTrailingSlash(post.url)}>
-    <span
-      lang={post.frontmatter.lang}
-      style={{ viewTransitionName: postTransitionName(post.url) }}
-      >{post.frontmatter.title}</span
-    >
-    <span> ({localDate})</span>
+  <a href={withTrailingSlash(post.url)} class:list={{ long: isLong }}>
+    {
+      title ? (
+        <span
+          lang={post.frontmatter.lang}
+          style={{ viewTransitionName: postTransitionName(post.url) }}>{title}</span>
+      ) : kind === "quote" ? (
+        <span class="text" lang={textLang}><q>{isLong ? <span class="clip">{excerpt!.text}</span> : excerpt!.text}</q></span>
+      ) : (
+        <span class:list={{ clip: isLong }} lang={textLang}>{excerpt!.text}</span>
+      )
+    }{" "}<span class="meta">({meta})</span>
   </a>
 </li>
 
@@ -31,6 +47,36 @@ const localDate = formatDate(post.frontmatter.publishDate, lang, "short");
       &:hover {
         text-decoration: underline;
       }
+    }
+  }
+
+  /* Long untitled entries: two lines of text, the parentheses on the third */
+  .long {
+    display: block;
+
+    & .meta {
+      display: block;
+    }
+
+    & .text,
+    & q {
+      display: flex;
+    }
+
+    & q::before {
+      align-self: flex-start;
+    }
+
+    & q::after {
+      align-self: flex-end;
+    }
+
+    & .clip {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 2;
+      overflow: hidden;
+      min-width: 0;
     }
   }
 </style>

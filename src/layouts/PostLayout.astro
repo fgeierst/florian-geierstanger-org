@@ -1,16 +1,59 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import { formatDate, postTransitionName } from "../i18n/utils";
+import Blockquote from "../components/Blockquote.astro";
+import PostMeta from "../components/PostMeta.astro";
+import {
+  formatDate,
+  postTransitionName,
+  useTranslations,
+} from "../i18n/utils";
+import { getKind, getPlatform } from "../lib/posts";
+
 const { content } = Astro.props;
-const localDate = formatDate(content.publishDate, content.lang);
+const lang = content.lang === "en" ? "en" : "de";
+const t = useTranslations(lang);
+const localDate = formatDate(content.publishDate, lang);
+const kind = getKind(content.category);
+const { replyTo } = content;
+const hideTitle = !content.title;
 ---
 
 <BaseLayout
-  title={content.title}
-  date={localDate}
-  lang={content.lang}
+  title={content.title ?? `${t(`post.${kind ?? "note"}`)}, ${localDate}`}
+  hideTitle={hideTitle}
+  date={kind ? undefined : localDate}
+  lang={lang}
   description={content.description}
-  titleTransitionName={postTransitionName(Astro.url.pathname)}
+  titleTransitionName={hideTitle
+    ? undefined
+    : postTransitionName(Astro.url.pathname)}
 >
+  {
+    replyTo && (
+      <Blockquote
+        author={`${replyTo.author} ${t("post.on")} ${getPlatform(replyTo.url)}`}
+        url={replyTo.url}
+        lang={replyTo.lang}
+      >
+        {replyTo.text
+          .trim()
+          .split(/\n{2,}/)
+          .map((paragraph: string) => <p>{paragraph}</p>)}
+      </Blockquote>
+    )
+  }
   <slot />
+  {
+    kind && (
+      <PostMeta
+        kind={kind}
+        date={localDate}
+        isoDate={content.publishDate}
+        lang={lang}
+        via={content.via}
+        original={content.original}
+        discussion={content.discussion}
+      />
+    )
+  }
 </BaseLayout>

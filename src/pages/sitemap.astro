@@ -13,6 +13,8 @@ const allMdPages = Object.values(
   import.meta.glob("./**/[^_]*.md*", { eager: true })
 );
 allMdPages.forEach((page) => {
+  // Notes and quotes without a title are listed on the blog page only
+  if (!page.frontmatter.title) return;
   pages.push({
     title: page.frontmatter.title,
     lang: page.frontmatter.lang,

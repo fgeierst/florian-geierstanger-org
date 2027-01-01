@@ -32,3 +32,17 @@ h1 {
   font-size: 1.4em;
   margin-block-end: var(--space-200);
 }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+video {
+  width: 100%;
+  height: auto;
+}

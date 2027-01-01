@@ -1,0 +1,46 @@
+---
+import { useTranslations } from "../i18n/utils";
+import { getPlatform, type Kind } from "../lib/posts";
+
+export interface Props {
+  kind: Kind;
+  date: string;
+  isoDate: string;
+  lang: "en" | "de";
+  /** Where you found it */
+  via?: { name: string; url: string };
+  /** The post this is a copy of */
+  original?: string;
+  /** Where a post written here was shared */
+  discussion?: string[];
+}
+
+const { kind, date, isoDate, lang, via, original, discussion = [] } = Astro.props;
+const t = useTranslations(lang);
+const or = lang === "de" ? "oder" : "or";
+---
+
+<p class="post-meta">
+  {t(`post.${kind}`)}, <time datetime={new Date(isoDate).toISOString().slice(0, 10)}>{date}</time>{
+    via && (
+      <Fragment>, {t("post.via")}{" "}<a href={via.url}>{via.name}</a></Fragment>
+    )
+  }{
+    original && (
+      <Fragment>, <a href={original}>{t(getPlatform(original) === "Twitter" ? "post.original" : "post.conversation")} {getPlatform(original)}</a></Fragment>
+    )
+  }{
+    discussion.length > 0 && (
+      <Fragment>, {t("post.reply")}{" "}{discussion.map((url, index) => (
+        <Fragment>{index > 0 && (index === discussion.length - 1 ? ` ${or} ` : ", ")}<a href={url}>{getPlatform(url)}</a></Fragment>
+      ))}</Fragment>
+    )
+  }
+</p>
+
+<style>
+  .post-meta {
+    font-style: italic;
+    margin-block-start: var(--space-100);
+  }
+</style>

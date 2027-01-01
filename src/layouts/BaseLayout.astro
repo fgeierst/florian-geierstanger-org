@@ -9,6 +9,7 @@ let {
   lang = "de",
   description,
   titleTransitionName,
+  hideTitle = false,
 } = Astro.props.frontmatter || Astro.props;
 const siteTitle = "Florian Geierstanger";
 ---
@@ -60,7 +61,7 @@ const siteTitle = "Florian Geierstanger";
 
         {!hasTitleElement && (
           <h1
-            class="page-title"
+            class:list={["page-title", { "visually-hidden": hideTitle }]}
             style={
               titleTransitionName && {
                 viewTransitionName: titleTransitionName,

@@ -1,0 +1,49 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+export interface Props {
+  images: { src: ImageMetadata; alt: string }[];
+}
+
+const { images } = Astro.props;
+---
+
+<div class:list={["gallery", { several: images.length > 1 }]}>
+  {
+    images.map(({ src, alt }) => (
+      <a href={src.src}>
+        <Image
+          src={src}
+          alt={alt}
+          widths={[400, 800, 1280].filter((width) => width < src.width).concat(Math.min(src.width, 1600))}
+          sizes="(width > 720px) 640px, calc(100vw - 2rem)"
+        />
+      </a>
+    ))
+  }
+</div>
+
+<style>
+  .gallery {
+    display: grid;
+    gap: var(--space-50);
+    margin-block-end: var(--space-100);
+
+    & img {
+      width: 100%;
+      border-radius: 0.25rem;
+    }
+  }
+
+  /* Side by side when there is room, cropped to the same shape */
+  .several {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+
+    & img {
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+  }
+</style>
