@@ -43,6 +43,22 @@ figcaption a { text-decoration: none; }
 .play button { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); font: inherit; padding: .5rem 1rem; border: 2px solid var(--text); border-radius: .25rem; background: var(--bg); color: var(--text); }
 summary { font-style: italic; }
 details blockquote { margin-top: .5rem; }
+/* overview: untitled posts stay on one line */
+li a.one { display: flex; white-space: nowrap; min-width: 0; }
+.one .text { min-width: 0; display: flex; }
+.one q { display: flex; min-width: 0; }
+.clip { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.tail { flex: none; white-space: pre; }
+.top { margin-bottom: .75rem; }
+.foot { margin: 1rem 0 0; }
+.sign { padding-left: 3rem; font-style: italic; margin: 1rem 0 0; }
+.sign a { text-decoration: underline; text-decoration-color: var(--line); }
+.mock + .mock { margin-top: .75rem; }
+.media + p { margin-top: .75rem; }
+.phone { max-width: 343px; box-sizing: border-box; }
+.wrap li a.one { flex-wrap: wrap; white-space: normal; }
+.wrap li a.one > .clip, .wrap li a.one > .text { flex: 0 0 100%; white-space: nowrap; }
+.wrap li a.one .tail { white-space: nowrap; }
 </style>
 </head>
 <body>
@@ -54,120 +70,130 @@ details blockquote { margin-top: .5rem; }
 <section id="list">
 <div class="mock"><ul>
 <li><a href="#list">Interaktiver Kurs: Barrierefreie Schulwebseiten erstellen (31 Jul 2026)</a></li>
-<li><a href="#list">Sample note: a short thought about focus styles … (12 Jul 2026 · Note)</a></li>
+<li><a class="one" href="#list"><span class="clip">Sample note: a short thought about focus styles that does not need a headline or a whole article.</span><span class="tail"> (Note · 12 Jul 2026)</span></a></li>
 <li><a href="#list">Accessibility Videos (3 Jul 2026)</a></li>
-<li><a href="#list"><span class="sr">Quote: </span><span lang="de"><q>Es gibt keine Übergangsfristen mehr.</q></span> (2 May 2026)</a></li>
-<li><a href="#list">Photo (3 Mar 2026 · Note)</a></li>
-<li><a href="#list">Quoting François Chollet (1 Nov 2025)</a></li>
-<li><a href="#list"><span class="sr">Quote: </span><span lang="en"><q>I now have several years of data on self-reported focus …</q></span> (5 Oct 2025)</a></li>
+<li><a class="one" href="#list"><span class="text" lang="de"><q><span class="clip">Es gibt keine Übergangsfristen mehr.</span></q></span><span class="tail"> (Quote · 2 May 2026)</span></a></li>
+<li><a class="one" href="#list"><span class="clip">Photo</span><span class="tail"> (Note · 3 Mar 2026)</span></a></li>
+<li><a href="#list">Quoting François Chollet (Quote · 1 Nov 2025)</a></li>
+<li><a class="one" href="#list"><span class="text" lang="en"><q><span class="clip">I now have several years of data on self-reported focus and energy levels, and it’s comforting …</span></q></span><span class="tail"> (Quote · 5 Oct 2025)</span></a></li>
 </ul></div>
-<p>Quotes show their first words in quotation marks, in the style of their own language. Notes show their first words and the word “Note”. A quote with a title shows the title. Dates here are samples.</p>
+<p>Category first, then date. Articles show the date only. Notes and untitled quotes are cut to one line with “…”; the closing quotation mark stays. Titles wrap as they do today. Dates here are samples.</p>
 </section>
 
-<h2>2. Post pages</h2>
-<p>No title is shown unless the post has one. <strong>The bar means someone else’s words.</strong> Your own writing never gets it, wherever it was first posted.</p>
+<section id="phone">
+<h3>On a phone</h3>
+<p>As asked, one line:</p>
+<div class="mock phone"><ul>
+<li><a class="one" href="#list"><span class="clip">Sample note: a short thought about focus styles that does not need a headline or a whole article.</span><span class="tail"> (Note · 12 Jul 2026)</span></a></li>
+<li><a class="one" href="#list"><span class="text" lang="de"><q><span class="clip">Es gibt keine Übergangsfristen mehr.</span></q></span><span class="tail"> (Quote · 2 May 2026)</span></a></li>
+<li><a class="one" href="#list"><span class="text" lang="en"><q><span class="clip">I now have several years of data on self-reported focus and energy levels, and it’s comforting …</span></q></span><span class="tail"> (Quote · 5 Oct 2025)</span></a></li>
+</ul></div>
+<p style="margin-top:.75rem">Alternative: the text keeps one full line and the parentheses move below it.</p>
+<div class="mock phone wrap"><ul>
+<li><a class="one" href="#list"><span class="clip">Sample note: a short thought about focus styles that does not need a headline or a whole article.</span><span class="tail"> (Note · 12 Jul 2026)</span></a></li>
+<li><a class="one" href="#list"><span class="text" lang="de"><q><span class="clip">Es gibt keine Übergangsfristen mehr.</span></q></span><span class="tail"> (Quote · 2 May 2026)</span></a></li>
+<li><a class="one" href="#list"><span class="text" lang="en"><q><span class="clip">I now have several years of data on self-reported focus and energy levels, and it’s comforting …</span></q></span><span class="tail"> (Quote · 5 Oct 2025)</span></a></li>
+</ul></div>
+</section>
 
-<section id="quote">
-<h3>Quote without a title (the usual case)</h3>
+<h2>2. Post page: where the metadata goes</h2>
+<p>The author of a quote stays under the quote, since it belongs to the words. The options combine everything else: category, date, “via” and the conversation link.</p>
+<section id="today">
+<h3>Today’s arrangement, for comparison</h3>
 <div class="mock">
 <div class="date">2 May 2026</div>
 <figure lang="de"><blockquote><p>Es gibt keine Übergangsfristen mehr.</p></blockquote>
-<figcaption>— <a href="#quote">Sven Niklas, Barriere? Los! Podcast</a></figcaption></figure>
+<figcaption>— <a href="#m">Sven Niklas, Barriere? Los! Podcast</a></figcaption></figure>
 <p>Sample comment of your own.</p>
+<p>via <a href="#m">Simon Willison</a></p>
 </div>
-<h3>Quote with a title</h3>
-<div class="mock">
-<div class="date">1 November 2025</div>
-<div class="title">Quoting François Chollet</div>
-<figure><blockquote><p>To really understand a concept, you have to “invent” it yourself in some capacity.</p></blockquote>
-<figcaption>— <a href="#quote">François Chollet</a></figcaption></figure>
-<p>via <a href="#quote">Simon Willison</a></p>
-</div>
-</section>
-
-<section id="note">
-<h3>Note written on the blog</h3>
-<div class="mock">
-<div class="date">12 July 2026</div>
-<p>Sample note: a short thought about focus styles that does not need a headline or a whole article.</p>
-<p class="meta">Reply on <a href="#note">Mastodon</a> or <a href="#note">Bluesky</a></p>
-</div>
-<h3>Note copied from Twitter, Mastodon or Bluesky</h3>
 <div class="mock">
 <div class="date">3 March 2026</div>
 <p>Sample post: trying out the new focus-visible styles. Small change, big difference for keyboard users.</p>
-<p class="meta">First posted on Bluesky · <a href="#note">View the conversation</a></p>
+<p class="meta">First posted on Bluesky · <a href="#m">View the conversation</a></p>
 </div>
+<p>Date above, source below.</p>
 </section>
 
-<h2>3. Images and video</h2>
-<p>Media stays in the text column, between your words and the conversation link.</p>
+<section id="m1">
+<h3>M1. One line above (recommended)</h3>
+<div class="mock">
+<p class="meta top">Quote · 2 May 2026 · via <a href="#m">Simon Willison</a></p>
+<figure lang="de"><blockquote><p>Es gibt keine Übergangsfristen mehr.</p></blockquote>
+<figcaption>— <a href="#m">Sven Niklas, Barriere? Los! Podcast</a></figcaption></figure>
+<p>Sample comment of your own.</p>
+</div>
+<div class="mock">
+<p class="meta top">Note · 3 March 2026 · <a href="#m">Conversation on Bluesky</a></p>
+<p>Sample post: trying out the new focus-visible styles. Small change, big difference for keyboard users.</p>
+</div>
+<p>Same place as the date on articles, and the same order as the list. The conversation link comes before the text.</p>
+</section>
+
+<section id="m2">
+<h3>M2. One line below</h3>
+<div class="mock">
+<figure lang="de"><blockquote><p>Es gibt keine Übergangsfristen mehr.</p></blockquote>
+<figcaption>— <a href="#m">Sven Niklas, Barriere? Los! Podcast</a></figcaption></figure>
+<p>Sample comment of your own.</p>
+<p class="meta foot">Quote · 2 May 2026 · via <a href="#m">Simon Willison</a></p>
+</div>
+<div class="mock">
+<p>Sample post: trying out the new focus-visible styles. Small change, big difference for keyboard users.</p>
+<p class="meta foot">Note · 3 March 2026 · <a href="#m">Conversation on Bluesky</a></p>
+</div>
+<p>The words come first, and the links sit where you finish reading. Articles would keep their date on top, so the two differ.</p>
+</section>
+
+<section id="m3">
+<h3>M3. A signature under the text</h3>
+<div class="mock">
+<figure lang="de"><blockquote><p>Es gibt keine Übergangsfristen mehr.</p></blockquote>
+<figcaption>— <a href="#m">Sven Niklas, Barriere? Los! Podcast</a><br><span lang="en">Quote · 2 May 2026 · via <a href="#m">Simon Willison</a></span></figcaption></figure>
+<p>Sample comment of your own.</p>
+</div>
+<div class="mock">
+<p>Sample post: trying out the new focus-visible styles. Small change, big difference for keyboard users.</p>
+<p class="sign">— Note · 3 March 2026<br><a href="#m">Conversation on Bluesky</a></p>
+</div>
+<p>Reads like signing your words, and quotes get one single block. Quotes and notes need different markup, and it takes two lines.</p>
+</section>
+
+
+<h2>3. Images and video (shown with M1)</h2>
 <section id="image">
 <h3>One image</h3>
 <div class="mock">
-<div class="date">13 April 2026</div>
-<p>Sample note: slides from my talk on testing with browser DevTools.</p>
-<div class="media"><img src="../../../src/assets/blog/2026-talk-testing-devtools.jpg" alt="Three slides from a talk on accessibility testing with browser DevTools"></div>
-<p class="meta" style="margin-top:.75rem">First posted on Mastodon · <a href="#image">View the conversation</a></p>
-</div>
+<p class="meta top">Note · 13 April 2026 · <a href="#image">Conversation on Mastodon</a></p>
+<p>Sample note: slides from my talk on testing with browser DevTools.</p><div class="media"><img src="../../../src/assets/blog/2026-talk-testing-devtools.jpg" alt="Three slides from a talk on accessibility testing with browser DevTools"></div></div>
+
 </section>
 <section id="images">
 <h3>Several images</h3>
 <div class="mock">
-<div class="date">20 June 2024</div>
-<p>Sample note: a good evening at the meetup.</p>
-<div class="media two"><img src="../../../src/assets/blog/2024-06-accessibility-meetup-munich.jpeg" alt="Audience facing a speaker and a slide reading Accessibility Meetup Munich"><img src="../../../src/assets/blog/devdays-talk-florian.jpg" alt="Speaker with a microphone in front of a projected web page about yaks"></div>
-<p class="meta" style="margin-top:.75rem">Reply on <a href="#images">Bluesky</a></p>
-</div>
-<p>Side by side when there is room, stacked on a phone. The crop is for the overview; each image should link to the full file.</p>
+<p class="meta top">Note · 20 June 2024 · <a href="#images">Reply on Bluesky</a></p>
+<p>Sample note: a good evening at the meetup.</p><div class="media two"><img src="../../../src/assets/blog/2024-06-accessibility-meetup-munich.jpeg" alt="Audience facing a speaker and a slide reading Accessibility Meetup Munich"><img src="../../../src/assets/blog/devdays-talk-florian.jpg" alt="Speaker with a microphone in front of a projected web page about yaks"></div></div>
+
+<p>Side by side when there is room, stacked on a phone. Each image links to the full file.</p>
 </section>
 <section id="video">
 <h3>Video</h3>
 <div class="mock">
-<div class="date">2 June 2026</div>
-<p>Sample note: a short scene from the film.</p>
-<div class="media play"><img src="../../../src/assets/projekte/tanger_still.jpg" alt=""><button type="button">Play video</button></div>
-<p class="meta" style="margin-top:.75rem">First posted on Twitter · <a href="#video">View the original</a></p>
-</div>
+<p class="meta top">Note · 2 June 2026 · <a href="#video">Original on Twitter</a></p>
+<p>Sample note: a short scene from the film.</p><div class="media play"><img src="../../../src/assets/projekte/tanger_still.jpg" alt=""><button type="button">Play video</button></div></div>
+
 <p>Your own files play in the browser’s video player, without autoplay. YouTube and Vimeo use the existing click-to-load embed. Speech needs captions.</p>
 </section>
 
-<h2>4. Replies to someone else’s post</h2>
-
-<section id="r1">
-<h3>R1. One line of context</h3>
+<h2>4. Replies (decided: their post above yours)</h2>
+<section id="reply">
 <div class="mock">
-<div class="date">8 August 2026</div>
-<p class="meta">In reply to <a href="#r1">Sample Person on Bluesky</a></p>
-<p>Sample reply: yes, and it also works with a keyboard if you keep the button a real button.</p>
-<p class="meta">First posted on Bluesky · <a href="#r1">View the conversation</a></p>
-</div>
-<p>Stores nothing of theirs. The reply may make little sense on its own.</p>
-</section>
-
-<section id="r2">
-<h3>R2. Their post above yours (recommended)</h3>
-<div class="mock">
-<div class="date">8 August 2026</div>
+<p class="meta top">Note · 8 August 2026 · <a href="#reply">Conversation on Bluesky</a></p>
 <figure><blockquote><p>Sample question: is there a way to show a disclosure without writing any JavaScript?</p></blockquote>
-<figcaption>— <a href="#r2">Sample Person on Bluesky</a></figcaption></figure>
+<figcaption>— <a href="#reply">Sample Person on Bluesky</a></figcaption></figure>
 <p>Sample reply: yes, and it also works with a keyboard if you keep the button a real button.</p>
-<p class="meta">First posted on Bluesky · <a href="#r2">View the conversation</a></p>
 </div>
-<p>Readable on its own, and it follows the bar rule. You keep a copy of their words, which stays if they edit or delete the original.</p>
-</section>
-
-<section id="r3">
-<h3>R3. Their post folded away</h3>
-<div class="mock">
-<div class="date">8 August 2026</div>
-<details><summary>In reply to Sample Person</summary>
-<figure><blockquote><p>Sample question: is there a way to show a disclosure without writing any JavaScript?</p></blockquote>
-<figcaption>— <a href="#r3">Sample Person on Bluesky</a></figcaption></figure></details>
-<p>Sample reply: yes, and it also works with a keyboard if you keep the button a real button.</p>
-<p class="meta">First posted on Bluesky · <a href="#r3">View the conversation</a></p>
-</div>
-<p>Your words come first. Readers need a click for the context, and the copy is stored as in R2.</p>
+<p>Copy only the post you answer directly, and remove the copy if its author asks.</p>
 </section>
 </main>
 </body>

@@ -1,6 +1,6 @@
 # r0002 feat(blog): notes, quotes and social post copies
 
-- **Status:** Proposed; list and bar rules decided, reply layout open
+- **Status:** Proposed; list and replies decided, metadata placement open
 - **Date:** 2027-01-01
 - **Mockups:** [`r0002/mockups.html`](r0002/mockups.html) (open locally; the images below are taken from it)
 
@@ -11,10 +11,12 @@ Add two post kinds next to articles: **Note** (short, never has a title, possibl
 ## Decisions
 
 - Notes have no title. Quotes may have one, such as "Quoting …", but mostly do not.
-- In the list, quotes are marked by quotation marks.
-- Your own writing never looks like a quote, including posts copied from elsewhere.
+- In the list, the parentheses hold the category, then the date. Quotes are labelled like notes, and untitled ones are also in quotation marks.
+- Long quotes are cut to one line with "…".
+- Your own writing never looks like a quote, including posts copied from elsewhere. The bar means someone else's words.
+- Replies show the other person's post above yours (option R2).
 
-An earlier round compared a bullet marker, a margin bar and light italics for the list, and a quote-style frame for copied posts. These are dropped; commit `5378a1c` has them.
+Dropped options from earlier rounds are in the history of this file (commits `5378a1c`, `12c7cb5`).
 
 ## Reference: Simon Willison
 
@@ -24,25 +26,42 @@ Taken over: credit and "via", untitled notes. Left out: tags, type navigation, a
 
 ## 1. Blog overview
 
-![List with quotes in quotation marks and notes labelled Note](r0002/list.png)
+![List with category and date in parentheses and untitled posts cut to one line](r0002/list.png)
 
 | Entry | List text |
 |:--|:--|
 | Article | Title (date) |
-| Note | First words (date · Note) |
-| Note with media only | "Photo" or "Video" (date · Note) |
-| Quote without title | “First words” (date) |
-| Quote with title | Title (date) |
+| Note | First words… (Note · date) |
+| Note with media only | "Photo" or "Video" (Note · date) |
+| Quote without title | “First words…” (Quote · date) |
+| Quote with title | Title (Quote · date) |
 
-Use `<span lang="…"><q>…</q></span>` so that German quotes get „…“ and English ones “…”: the marks follow the language around the `<q>`, not its own. Screen readers often skip quotation marks, so each quote link also starts with a hidden "Quote: ". First words are cut at a word boundary after about 60 characters. "One line" means one list item: long text still wraps on a phone.
+On a phone, one line leaves very little text. The alternative keeps one line of text and moves the parentheses below it.
 
-## 2. Post pages
+![One line on a phone compared with parentheses on a second line](r0002/phone.png)
 
-The bar means someone else's words. A post without a title shows only its date; it still gets a visually hidden `h1` and a `<title>` such as "Note, 12 July 2026".
+- Untitled entries are clipped with CSS (`text-overflow: ellipsis`) so they fit one line at any width. The quotation marks and the parentheses are never clipped. On a phone this leaves only a few words.
+- Also cut the text at about 100 characters at build time: screen readers read what is in the page, not what is visible.
+- Clipping untitled notes too is an assumption; the decision named long quotes.
+- Use `<span lang="…"><q>…</q></span>`: the quotation marks follow the language around the `<q>`.
 
-![Quote pages with and without a title](r0002/quote.png)
+## 2. Post page: where the metadata goes
 
-![Note pages, written on the blog and copied from elsewhere](r0002/note.png)
+The quote's author stays under the quote. Category, date, "via" and the conversation link are combined. A post without a title still gets a visually hidden `h1` and a `<title>` such as "Note, 12 July 2026".
+
+![Current arrangement with date above and source below](r0002/today.png)
+
+### M1. One line above (recommended)
+
+![Metadata in one line above the text](r0002/m1.png)
+
+### M2. One line below
+
+![Metadata in one line below the text](r0002/m2.png)
+
+### M3. Signature under the text
+
+![Metadata as a signature under the text](r0002/m3.png)
 
 ## 3. Images and video
 
@@ -52,17 +71,15 @@ The bar means someone else's words. A post without a title shows only its date; 
 
 ![Note with a video](r0002/video.png)
 
+The mockups use M1.
+
 Files are stored in the repository, so a copy survives if the platform or account goes away. Images need alt text, and speech in video needs captions. Large video files make the repository and the FTP upload heavier.
 
-## 4. Replies to someone else's post
+## 4. Replies
 
-![R1: a line naming the person replied to](r0002/r1.png)
+![Their post in a quote above the reply](r0002/reply.png)
 
-![R2: their post in a quote above the reply](r0002/r2.png)
-
-![R3: their post folded behind a summary](r0002/r3.png)
-
-**Recommended: R2**, with R1 where you would rather not copy their post. Copy only the post you answer directly, not the whole thread, and remove the copy if they ask. A thread of your own posts becomes one note.
+Copy only the post you answer directly, not the whole thread, and remove the copy if its author asks. A thread of your own posts becomes one note.
 
 ## Conversation links
 
@@ -91,15 +108,15 @@ discussion: ["https://mastodon.social/@kinoauge/…"]
 # Reply
 category: "note"
 original: "https://bsky.app/profile/…/post/…"
-replyTo: { author: "…", url: "…", text: "…" } # without text: R1
+replyTo: { author: "…", url: "…", text: "…" } # the post answered
 ```
 
 ## What implementation touches
 
 | File | Change |
 |:--|:--|
-| `BlogItem.astro` | Label, quotation marks, list text for untitled posts |
-| `PostLayout.astro` / `BaseLayout.astro` | Hidden heading and `<title>` for untitled posts; source, reply and conversation lines |
+| `BlogItem.astro` | Category and date, quotation marks, one-line clipping |
+| `PostLayout.astro` / `BaseLayout.astro` | Metadata line; hidden heading and `<title>` for untitled posts |
 | `Blockquote.astro` | Reused for quotes and reply context |
 | New media component | One or several images; video player |
 | `sitemap.astro` | Handle untitled posts, or leave notes out |
@@ -107,7 +124,7 @@ replyTo: { author: "…", url: "…", text: "…" } # without text: R1
 
 ## Open questions
 
-1. Should a titled quote also be in quotation marks in the list? The mockup shows the plain title.
-2. R1, R2 or R3 for replies?
+1. M1, M2 or M3?
+2. On a phone, strictly one line, or parentheses below the text?
 3. Should notes appear in the main list (assumed here)?
 4. Should a link without a quoted passage count as "Quote"?
