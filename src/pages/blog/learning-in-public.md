@@ -1,5 +1,5 @@
 ---
-title: 'Learning in public'
+category: "note"
 description: ''
 publishDate: '2021-12-18'
 layout: '../../layouts/PostLayout.astro'

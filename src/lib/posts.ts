@@ -17,18 +17,26 @@ export function truncate(text: string, length = EXCERPT_LENGTH): string {
   return `${cut.slice(0, space > 0 ? space : length).replace(/[,;:.!?]+$/, "")}…`;
 }
 
+const ENTITIES = { lt: "<", gt: ">", quot: '"', amp: "&" };
+
 function toPlainText(markdown: string): string {
-  return markdown
-    .replace(/^(import|export)\s.*$/gm, "")
-    .replace(/<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}/g, "")
-    .replace(/<video\b[\s\S]*?<\/video>/g, "")
-    .replace(/<(?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g, " ")
-    .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
-    .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
-    .replace(/^\s*(#{1,6}|>|[-*+]|\d+\.)\s+/gm, "")
-    .replace(/[*`]|\b_|_\b/g, "")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    markdown
+      .replace(/^(import|export)\s.*$/gm, "")
+      .replace(/<!--[\s\S]*?-->|\{\/\*[\s\S]*?\*\/\}/g, "")
+      .replace(/<video\b[\s\S]*?<\/video>/g, "")
+      // Inline tags go without a trace, so no space appears before punctuation
+      .replace(/<\/?(a|abbr|b|code|em|i|span|strong)\b[^>]*>/g, "")
+      .replace(/<(?:"[^"]*"|'[^']*'|\{(?:[^{}]|\{[^{}]*\})*\}|[^<>"'{}])*>/g, " ")
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/\[([^\]]*)\]\([^)]*\)/g, "$1")
+      .replace(/^\s*(#{1,6}|>|[-*+]|\d+\.)\s+/gm, "")
+      .replace(/[*`]|\b_|_\b/g, "")
+      .replace(/(?<!\S)https?:\/\/\S+/g, "")
+      .replace(/&(lt|gt|quot|amp);/g, (_, name: "lt" | "gt" | "quot" | "amp") => ENTITIES[name])
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 const BLOCKQUOTE = /<Blockquote\b((?:"[^"]*"|'[^']*'|\{[^}]*\}|[^>"'{])*)>([\s\S]*?)<\/Blockquote>/;
@@ -43,7 +51,8 @@ export function getExcerpt(source: string, kind: Kind): { text: string; lang?: s
     const quoted = component?.[2] ?? markdown?.[0].replace(/^>\s?/gm, "");
     if (quoted) {
       return {
-        text: truncate(toPlainText(quoted)),
+        // A leading "[...]" marks an omission: kept on the page, noise in the list
+        text: truncate(toPlainText(quoted).replace(/^(\[(\.{3}|…)\]|\((\.{3}|…)\))\s*/, "")),
         lang: component?.[1].match(/\blang="([^"]*)"/)?.[1],
       };
     }
