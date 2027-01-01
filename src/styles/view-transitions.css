@@ -1,8 +1,83 @@
 /* Transitions are enabled inline in BaseLayout.astro */
 
+/* The old page fades out before the new one fades in, so two texts never compete */
+::view-transition-old(root) {
+  animation: 90ms ease-in both fade-out;
+}
+::view-transition-new(root) {
+  animation: 210ms 60ms ease-out both fade-in;
+}
+
+@keyframes fade-out {
+  to { opacity: 0; }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+/* The header holds still. Its background covers old text scrolled underneath. */
+.layout-grid > header {
+  view-transition-name: site-header;
+  background-color: var(--color-background);
+}
+/* Titles and entries leaving a scrolled list pass underneath it */
+::view-transition-group(site-header) {
+  z-index: 1;
+}
+/* No group animation, or it slides in from where it was scrolled to */
+::view-transition-group(site-header),
+::view-transition-new(site-header) {
+  animation: none;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+
 /*
-  Post titles morph between blog list and post, see postTransitionName().
-  Shrink-wrap the heading, so both snapshots have a similar aspect ratio.
+  Titles ("title") and the text of untitled posts ("entry") move between
+  list and post, see postTransitionName(). Only the new version is shown,
+  in its final size and line breaks, so nothing is stretched or doubled.
+*/
+::view-transition-old(*.title),
+::view-transition-old(*.entry) {
+  width: auto;
+  height: auto;
+  display: none;
+}
+::view-transition-new(*.title),
+::view-transition-new(*.entry) {
+  width: auto;
+  height: auto;
+  animation: none;
+}
+
+/* Those on one page only fade like the rest of the page */
+::view-transition-old(*.title):only-child,
+::view-transition-old(*.entry):only-child {
+  display: block;
+  animation: 90ms ease-in both fade-out;
+}
+::view-transition-new(*.title):only-child,
+::view-transition-new(*.entry):only-child {
+  animation: 210ms 60ms ease-out both fade-in;
+}
+
+/* Opening an untitled post: the excerpt unfolds into the full text */
+::view-transition-group(*.entry) {
+  overflow-y: clip;
+}
+html:has(.post-entry) {
+  &::view-transition-old(*.entry) {
+    display: block;
+    animation: 90ms ease-in both fade-out;
+  }
+  &::view-transition-new(*.entry) {
+    animation: 210ms 60ms ease-out both fade-in;
+  }
+}
+
+/*
+  Shrink-wrap the heading, so its snapshot is as wide as the title in the list.
 */
 .page-title[style*="view-transition-name"] {
   width: fit-content;

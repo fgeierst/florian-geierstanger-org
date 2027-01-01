@@ -42,7 +42,21 @@ const hideTitle = !content.title;
       </Blockquote>
     )
   }
-  <slot />
+  {
+    hideTitle ? (
+      <div
+        class="post-entry"
+        style={{
+          viewTransitionName: postTransitionName(Astro.url.pathname),
+          viewTransitionClass: "entry",
+        }}
+      >
+        <slot />
+      </div>
+    ) : (
+      <slot />
+    )
+  }
   {
     kind && (
       <PostMeta

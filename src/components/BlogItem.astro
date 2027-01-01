@@ -20,6 +20,9 @@ const meta = label ? `${label}, ${localDate}` : localDate;
 const excerpt = title ? undefined : getExcerpt(source, kind ?? "note");
 const isLong = (excerpt?.text.length ?? 0) > CLAMP_FROM;
 const textLang = excerpt?.lang ?? post.frontmatter.lang;
+const transitionName = postTransitionName(post.url);
+const titleStyle = { viewTransitionName: transitionName, viewTransitionClass: "title" };
+const entryStyle = { viewTransitionName: transitionName, viewTransitionClass: "entry" };
 ---
 
 <li class="post-preview">
@@ -28,11 +31,11 @@ const textLang = excerpt?.lang ?? post.frontmatter.lang;
       title ? (
         <span
           lang={post.frontmatter.lang}
-          style={{ viewTransitionName: postTransitionName(post.url) }}>{title}</span>
+          style={titleStyle}>{title}</span>
       ) : kind === "quote" ? (
-        <span class="text" lang={textLang}><q>{isLong ? <span class="clip">{excerpt!.text}</span> : excerpt!.text}</q></span>
+        <span class="text" lang={textLang} style={entryStyle}><q>{isLong ? <span class="clip">{excerpt!.text}</span> : excerpt!.text}</q></span>
       ) : (
-        <span class:list={{ clip: isLong }} lang={textLang}>{excerpt!.text}</span>
+        <span class:list={{ clip: isLong }} lang={textLang} style={entryStyle}>{excerpt!.text}</span>
       )
     }{" "}<span class="meta">({meta})</span>
   </a>
