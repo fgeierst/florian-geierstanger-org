@@ -1,42 +1,12 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import BlogItem from "../components/BlogItem.astro";
+import BlogList from "../components/BlogList.astro";
 export const frontmatter = {
   title: "Blog",
   lang: "en",
 };
-
-let allPosts = Object.values(
-  import.meta.glob("./blog/[^_]*.md*", { eager: true })
-);
-const sources = import.meta.glob("./blog/[^_]*.md*", {
-  eager: true,
-  query: "?raw",
-  import: "default",
-}) as Record<string, string>;
-const sourceByUrl = new Map(
-  Object.entries(sources).map(([path, source]) => [
-    path.replace(/^\./, "").replace(/\.mdx?$/, ""),
-    source,
-  ])
-);
-allPosts = allPosts.sort(
-  (a, b) =>
-    new Date(b.frontmatter.publishDate).valueOf() -
-    new Date(a.frontmatter.publishDate).valueOf()
-);
 ---
 
 <BaseLayout title={frontmatter.title} lang={frontmatter.lang}>
-  <ul>
-    {
-      allPosts.map((post: any) => (
-        <BlogItem
-          post={post}
-          source={sourceByUrl.get(post.url) ?? ""}
-          lang={frontmatter.lang}
-        />
-      ))
-    }
-  </ul>
+  <BlogList />
 </BaseLayout>

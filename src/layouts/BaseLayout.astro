@@ -10,6 +10,7 @@ let {
   description,
   titleTransitionName,
   hideTitle = false,
+  documentTitle = title,
 } = Astro.props.frontmatter || Astro.props;
 const siteTitle = "Florian Geierstanger";
 ---
@@ -19,7 +20,7 @@ const siteTitle = "Florian Geierstanger";
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title !== siteTitle ? `${title} — ` : ""} {siteTitle}</title>
+    <title>{documentTitle !== siteTitle ? `${documentTitle} — ` : ""} {siteTitle}</title>
     {
       /* Inline, because browsers may skip the transition if this rule is still
       loading in an external stylesheet when the new page is revealed. */

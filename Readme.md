@@ -38,3 +38,5 @@ replyTo: # the post you answer
 - Quoted words go into `<Blockquote author="…" url="…" lang="…">`, which needs an `.mdx` file.
 - Images: Markdown syntax, or `<Gallery images={[{ src, alt }]} />` for a grid with links to the full files.
 - Video: `<video controls src="…">` with a `<track kind="captions">` for speech, or `VideoEmbed` for YouTube and Vimeo.
+
+The blog list filters by All, Articles, Notes and Quotes, and shows the latest 25 posts until a year is chosen. Each view is a page of its own, such as `/blog/notes/2024/`.
